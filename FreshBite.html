@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreshBite</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  --orange: #FF6B35; --orange-d: #E5541F; --orange-l: #FFE6DA;
+  --cream: #FFF8F0; --brown: #2D1B12; --brown-2: #6B5547; --line: #F1E2D3;
+  --white: #fff; --green: #2F9E44; --red: #D64545; --yellow: #FFB703;
+  --r: 18px; --shadow: 0 8px 28px rgba(45, 27, 18, .09);
+  --head: 'Fredoka', 'Trebuchet MS', sans-serif; --body: 'Nunito', system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--body); background: var(--cream); color: var(--brown); line-height: 1.55; font-size: 16px; }
+img { max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4 { font-family: var(--head); line-height: 1.15; font-weight: 600; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.container { width: min(1180px, 92%); margin-inline: auto; }
+.dim { color: var(--brown-2); opacity: .75; }
+.center { text-align: center; }
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.hidden { display: none !important; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--orange); color: #fff; border: 2px solid var(--orange); padding: 12px 24px; border-radius: 999px; font-weight: 800; cursor: pointer; transition: .2s; font-family: var(--body); }
+.btn:hover { background: var(--orange-d); border-color: var(--orange-d); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(255, 107, 53, .3); }
+.btn-outline { background: transparent; color: var(--orange); }
+.btn-outline:hover { color: #fff; }
+.btn-dark { background: var(--brown); border-color: var(--brown); }
+.btn-dark:hover { background: #4a2e20; border-color: #4a2e20; }
+.btn-sm { padding: 7px 16px; font-size: .9rem; }
+.btn-block { width: 100%; }
+.btn[disabled] { opacity: .55; pointer-events: none; }
+.link { color: var(--orange); font-weight: 800; background: none; border: 0; cursor: pointer; }
+.link:hover { text-decoration: underline; }
+
+/* header */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(255, 248, 240, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 20px; }
+.logo { font-family: var(--head); font-size: 1.7rem; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.logo b { color: var(--orange); font-weight: 700; }
+.logo.light { color: #fff; }
+.nav-links { display: flex; gap: 6px; }
+.nav-links a { padding: 8px 16px; border-radius: 999px; font-weight: 700; transition: .2s; }
+.nav-links a:hover, .nav-links a.active { background: var(--orange-l); color: var(--orange-d); }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.icon-btn { position: relative; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 1px solid var(--line); font-size: 1.15rem; transition: .2s; }
+.icon-btn:hover { border-color: var(--orange); transform: translateY(-2px); }
+.badge { position: absolute; top: -5px; right: -5px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--orange); color: #fff; font: 700 .72rem var(--body); font-style: normal; place-items: center; display: none; }
+.burger { display: none; background: #fff; border: 1px solid var(--line); border-radius: 12px; width: 42px; height: 42px; font-size: 1.3rem; cursor: pointer; }
+
+/* hero */
+.hero { padding: 60px 0 80px; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; width: 560px; height: 560px; right: -140px; top: -120px; background: radial-gradient(circle, #FFD9C4, transparent 70%); z-index: 0; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; position: relative; z-index: 1; }
+.eyebrow { display: inline-block; background: var(--orange-l); color: var(--orange-d); font-weight: 800; padding: 6px 16px; border-radius: 999px; font-size: .9rem; margin-bottom: 16px; }
+.hero h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); margin-bottom: 18px; }
+.hero h1 span { color: var(--orange); position: relative; white-space: nowrap; }
+.hero p.lead { font-size: 1.15rem; color: var(--brown-2); max-width: 520px; margin-bottom: 26px; }
+.search-bar { display: flex; background: #fff; border-radius: 999px; padding: 6px; box-shadow: var(--shadow); max-width: 540px; border: 1px solid var(--line); }
+.search-bar input { flex: 1; border: 0; outline: 0; padding: 10px 18px; background: transparent; min-width: 0; }
+.hero-stats { display: flex; gap: 30px; margin-top: 30px; flex-wrap: wrap; }
+.hero-stats b { font: 600 1.7rem var(--head); color: var(--orange); display: block; }
+.hero-art { position: relative; aspect-ratio: 1; max-width: 480px; margin-inline: auto; width: 100%; }
+.plate { position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #FFE3D3 70%); box-shadow: 0 30px 60px rgba(255, 107, 53, .25), inset 0 0 0 14px #fff; display: grid; place-items: center; font-size: clamp(6rem, 16vw, 10rem); animation: spin 28s linear infinite; }
+.float { position: absolute; font-size: clamp(2rem, 6vw, 3.4rem); filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .15)); animation: bob 4s ease-in-out infinite; }
+.f1 { top: 2%; left: 10%; } .f2 { top: 10%; right: 2%; animation-delay: .8s; } .f3 { bottom: 6%; left: 2%; animation-delay: 1.6s; } .f4 { bottom: 0; right: 12%; animation-delay: 2.2s; }
+.hero-card { position: absolute; background: #fff; padding: 10px 16px; border-radius: 16px; box-shadow: var(--shadow); font-weight: 800; font-size: .9rem; }
+.hc1 { left: -4%; top: 46%; } .hc2 { right: -2%; bottom: 30%; }
+@keyframes bob { 50% { transform: translateY(-14px) rotate(6deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.plate span { display: block; animation: spin 28s linear infinite reverse; }
+
+/* sections */
+.section { padding: 64px 0; }
+.section.alt { background: #fff; }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 30px; flex-wrap: wrap; }
+.section-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+.section-head p { color: var(--brown-2); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.page-head { padding: 46px 0 30px; background: linear-gradient(180deg, #FFEBDD, var(--cream)); }
+.page-head h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
+.page-head p { color: var(--brown-2); margin-top: 6px; }
+.crumbs { font-size: .9rem; margin-bottom: 10px; color: var(--brown-2); }
+.crumbs a:hover { color: var(--orange); }
+
+/* categories */
+.cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px; }
+.cat { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 20px 10px; text-align: center; font-weight: 800; transition: .25s; }
+.cat span { display: block; font-size: 2.6rem; margin-bottom: 6px; transition: .25s; }
+.cat:hover { border-color: var(--orange); transform: translateY(-5px); box-shadow: var(--shadow); }
+.cat:hover span { transform: scale(1.2) rotate(-6deg); }
+
+/* offers */
+.offer { background: linear-gradient(135deg, var(--orange), #FF9A5C); color: #fff; border-radius: var(--r); padding: 26px; position: relative; overflow: hidden; }
+.offer.dark { background: linear-gradient(135deg, var(--brown), #5a3a28); }
+.offer::after { content: '🍊'; position: absolute; right: -10px; bottom: -22px; font-size: 6rem; opacity: .18; }
+.offer h3 { font-size: 1.5rem; margin-bottom: 6px; }
+.offer p { opacity: .92; margin-bottom: 14px; font-size: .95rem; }
+.code { display: inline-block; border: 2px dashed rgba(255, 255, 255, .8); padding: 4px 14px; border-radius: 10px; font-weight: 800; letter-spacing: 1.5px; margin-right: 10px; }
+.offer .btn { background: #fff; color: var(--orange-d); border-color: #fff; }
+
+/* cards */
+.food-card { background: #fff; border-radius: var(--r); border: 1px solid var(--line); overflow: hidden; position: relative; transition: .25s; display: flex; flex-direction: column; }
+.food-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.food-img { display: grid; place-items: center; height: 170px; position: relative; }
+.food-img .emoji { font-size: 5rem; transition: .3s; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .12)); }
+.food-card:hover .emoji { transform: scale(1.14) rotate(-5deg); }
+.diet-corner { position: absolute; left: 12px; top: 12px; }
+.heart { position: absolute; right: 12px; top: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; font-size: 1.2rem; cursor: pointer; color: var(--brown-2); box-shadow: 0 3px 8px rgba(0, 0, 0, .1); transition: .2s; }
+.heart:hover { transform: scale(1.15); }
+.heart.on { color: var(--red); }
+.food-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.rest-name { font-size: .8rem; color: var(--orange-d); font-weight: 800; text-transform: uppercase; letter-spacing: .5px; }
+.food-body h3 { font-size: 1.2rem; }
+.food-body h3 a:hover { color: var(--orange); }
+.food-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: end; padding-top: 8px; }
+.price { font: 600 1.3rem var(--head); }
+.rate { font-size: .85rem; color: #B7791F; font-weight: 700; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: .72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--orange-l); color: var(--orange-d); }
+.tag.gf { background: #FFF3C4; color: #8A6100; }
+.diet { display: inline-grid; place-items: center; width: 20px; height: 20px; border: 2px solid; border-radius: 4px; background: #fff; }
+.diet i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.diet.veg { color: var(--green); } .diet.nonveg { color: var(--red); } .diet.vegan { color: #0B7A75; }
+
+.rest-card { background: #fff; border-radius: var(--r); border: 1px solid var(--line); overflow: hidden; transition: .25s; display: block; }
+.rest-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.rest-banner { height: 150px; display: grid; place-items: center; position: relative; }
+.rest-banner .emoji { font-size: 4.6rem; transition: .3s; }
+.rest-card:hover .emoji { transform: scale(1.12); }
+.offer-pill { position: absolute; left: 0; bottom: 14px; background: var(--brown); color: #fff; font-size: .75rem; font-weight: 800; padding: 5px 12px 5px 14px; border-radius: 0 999px 999px 0; }
+.rest-body { padding: 16px; }
+.rest-body h3 { font-size: 1.3rem; }
+.rest-body p { font-size: .9rem; margin: 4px 0 10px; }
+.rating-badge { background: var(--green); color: #fff; font-weight: 800; font-size: .8rem; padding: 3px 10px; border-radius: 8px; }
+.meta { display: flex; gap: 14px; flex-wrap: wrap; font-size: .82rem; font-weight: 700; color: var(--brown-2); }
+
+/* steps / testimonials */
+.step { text-align: center; padding: 10px 20px; }
+.step .num { width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%; background: var(--orange-l); display: grid; place-items: center; font-size: 2.4rem; }
+.step h3 { margin-bottom: 6px; }
+.step p { color: var(--brown-2); font-size: .95rem; }
+.quote { background: var(--cream); padding: 24px; border-radius: var(--r); border: 1px solid var(--line); }
+.quote .st { color: var(--yellow); letter-spacing: 2px; }
+.quote p { margin: 10px 0 14px; }
+.quote b { font-family: var(--head); }
+.cta-band { background: var(--brown); color: #fff; border-radius: 28px; padding: 44px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; position: relative; overflow: hidden; }
+.cta-band h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.cta-band p { opacity: .8; }
+.cta-band form { display: flex; gap: 8px; flex-wrap: wrap; }
+.cta-band input { padding: 12px 18px; border-radius: 999px; border: 0; min-width: 240px; outline: 0; color: var(--brown); }
+
+/* filters */
+.filters { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-bottom: 26px; box-shadow: var(--shadow); }
+.filters .f { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 150px; }
+.filters label, .field label { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: var(--brown-2); }
+.input, .select, textarea { width: 100%; padding: 11px 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--cream); outline: 0; transition: .2s; }
+.input:focus, .select:focus, textarea:focus { border-color: var(--orange); background: #fff; }
+textarea { resize: vertical; min-height: 110px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.chip { padding: 8px 18px; border-radius: 999px; background: #fff; border: 2px solid var(--line); font-weight: 800; cursor: pointer; transition: .2s; font-size: .9rem; }
+.chip:hover { border-color: var(--orange); }
+.chip.active { background: var(--orange); border-color: var(--orange); color: #fff; }
+.empty { text-align: center; padding: 60px 20px; color: var(--brown-2); grid-column: 1/-1; }
+.empty .big { font-size: 4rem; }
+.result-line { margin-bottom: 16px; color: var(--brown-2); font-weight: 700; }
+.rest-hero { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+.rest-hero .big-emoji { width: 110px; height: 110px; border-radius: 28px; display: grid; place-items: center; font-size: 4rem; }
+
+/* product */
+.product { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+.product-img { border-radius: 28px; aspect-ratio: 1; display: grid; place-items: center; font-size: clamp(8rem, 20vw, 14rem); position: relative; box-shadow: var(--shadow); }
+.product-img span { animation: bob 4s ease-in-out infinite; filter: drop-shadow(0 16px 14px rgba(0, 0, 0, .18)); }
+.product h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 8px 0; }
+.product .price-big { font: 600 2.2rem var(--head); color: var(--orange-d); margin: 12px 0; }
+.qty { display: inline-flex; align-items: center; border: 2px solid var(--line); border-radius: 999px; background: #fff; overflow: hidden; }
+.qty button { width: 38px; height: 38px; border: 0; background: transparent; font-size: 1.2rem; cursor: pointer; font-weight: 800; }
+.qty button:hover { background: var(--orange-l); color: var(--orange-d); }
+.qty span { min-width: 34px; text-align: center; font-weight: 800; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
+.panel h3 { margin-bottom: 14px; font-size: 1.3rem; }
+.ing { display: flex; flex-wrap: wrap; gap: 8px; }
+.ing span { background: var(--cream); border: 1px solid var(--line); padding: 5px 14px; border-radius: 999px; font-size: .88rem; font-weight: 700; }
+.nutri { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
+.nutri div { background: var(--cream); border-radius: 14px; padding: 12px 4px; }
+.nutri b { display: block; font: 600 1.35rem var(--head); color: var(--orange-d); }
+.nutri small { font-weight: 700; color: var(--brown-2); }
+.review { border-top: 1px solid var(--line); padding: 14px 0; }
+.review:first-child { border: 0; }
+.review .st { color: var(--yellow); }
+.star-input { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 2px; }
+.star-input input { display: none; }
+.star-input label { font-size: 1.9rem; color: #DDD; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.star-input input:checked ~ label, .star-input label:hover, .star-input label:hover ~ label { color: var(--yellow); }
+
+/* cart */
+.cart-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; align-items: start; }
+.cart-item { display: grid; grid-template-columns: 84px 1fr auto; gap: 16px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 14px; margin-bottom: 14px; }
+.cart-item .thumb { width: 84px; height: 84px; border-radius: 16px; display: grid; place-items: center; font-size: 2.8rem; }
+.cart-item h3 { font-size: 1.15rem; }
+.cart-item .line-total { font: 600 1.2rem var(--head); text-align: right; }
+.x-btn { background: none; border: 0; color: var(--red); font-weight: 800; cursor: pointer; font-size: .85rem; margin-top: 6px; }
+.summary { position: sticky; top: 90px; }
+.sum-row { display: flex; justify-content: space-between; padding: 7px 0; }
+.sum-row.total { border-top: 2px dashed var(--line); margin-top: 8px; padding-top: 14px; font: 600 1.4rem var(--head); }
+.sum-row.disc { color: var(--green); font-weight: 700; }
+.coupon-box { display: flex; gap: 8px; margin: 14px 0; }
+.coupon-box .input { text-transform: uppercase; }
+.coupon-hint { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.mini-chip { font-size: .75rem; padding: 3px 10px; border-radius: 8px; border: 1px dashed var(--orange); color: var(--orange-d); font-weight: 800; background: var(--orange-l); cursor: pointer; }
+
+/* forms / checkout */
+.field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.err { color: var(--red); font-size: .82rem; font-weight: 700; min-height: 1em; }
+.opt { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 2px solid var(--line); border-radius: 14px; margin-bottom: 10px; cursor: pointer; transition: .2s; background: #fff; }
+.opt:hover { border-color: #FFB596; }
+.opt:has(input:checked) { border-color: var(--orange); background: var(--orange-l); }
+.opt input { accent-color: var(--orange); margin-top: 5px; }
+.opt small { display: block; color: var(--brown-2); }
+.step-title { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.step-title .n { width: 34px; height: 34px; border-radius: 50%; background: var(--orange); color: #fff; display: grid; place-items: center; font: 600 1rem var(--head); }
+.stack > * + * { margin-top: 20px; }
+.pay-panel { padding: 16px; background: var(--cream); border-radius: 14px; margin-top: 4px; }
+.mini-item { display: flex; justify-content: space-between; gap: 10px; font-size: .92rem; padding: 4px 0; }
+
+/* modal */
+.modal-bg { position: fixed; inset: 0; background: rgba(45, 27, 18, .55); display: grid; place-items: center; z-index: 100; padding: 20px; animation: fade .2s; }
+.modal { background: #fff; border-radius: 24px; padding: 36px; width: min(420px, 100%); text-align: center; }
+.modal .big { font-size: 3.6rem; }
+.spinner { width: 54px; height: 54px; border: 6px solid var(--orange-l); border-top-color: var(--orange); border-radius: 50%; margin: 0 auto 18px; animation: spin 1s linear infinite; }
+@keyframes fade { from { opacity: 0; } }
+
+/* account */
+.acc-layout { display: grid; grid-template-columns: 250px 1fr; gap: 28px; align-items: start; }
+.acc-side { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 18px; position: sticky; top: 90px; }
+.avatar { width: 74px; height: 74px; border-radius: 50%; background: var(--orange); color: #fff; font: 600 2rem var(--head); display: grid; place-items: center; margin: 0 auto 8px; }
+.acc-side .who { text-align: center; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.acc-side button.tab { display: block; width: 100%; text-align: left; padding: 11px 14px; border: 0; background: none; border-radius: 12px; font-weight: 800; cursor: pointer; }
+.acc-side button.tab:hover { background: var(--cream); }
+.acc-side button.tab.active { background: var(--orange-l); color: var(--orange-d); }
+.order-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 20px; margin-bottom: 16px; }
+.status { font-size: .78rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: #E3F5E7; color: var(--green); }
+.status.progress { background: #FFF1C9; color: #8A6100; }
+.tracker { display: flex; justify-content: space-between; margin: 22px 0 6px; position: relative; }
+.tracker::before { content: ''; position: absolute; left: 8%; right: 8%; top: 22px; height: 4px; background: var(--line); }
+.tracker .bar { position: absolute; left: 8%; top: 22px; height: 4px; background: var(--orange); transition: width .6s; }
+.t-step { position: relative; z-index: 1; text-align: center; flex: 1; font-size: .78rem; font-weight: 800; color: var(--brown-2); }
+.t-step i { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 6px; border-radius: 50%; background: #fff; border: 3px solid var(--line); font-style: normal; font-size: 1.3rem; transition: .4s; }
+.t-step.done i { background: var(--orange); border-color: var(--orange); }
+.t-step.now i { border-color: var(--orange); box-shadow: 0 0 0 6px var(--orange-l); animation: pulse 1.4s infinite; }
+.t-step.done, .t-step.now { color: var(--brown); }
+@keyframes pulse { 50% { box-shadow: 0 0 0 11px rgba(255, 107, 53, .12); } }
+.addr-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: flex; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+
+/* tabs */
+.tabs { display: flex; background: var(--cream); padding: 5px; border-radius: 999px; margin-bottom: 22px; }
+.tabs button { flex: 1; border: 0; background: none; padding: 11px; border-radius: 999px; font-weight: 800; cursor: pointer; }
+.tabs button.active { background: var(--orange); color: #fff; }
+.auth-wrap { min-height: calc(100vh - 140px); display: grid; place-items: center; padding: 40px 0; }
+.auth-card { background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: 36px; width: min(480px, 92%); box-shadow: var(--shadow); }
+.auth-card h1 { font-size: 2rem; text-align: center; }
+.auth-card .sub { text-align: center; color: var(--brown-2); margin: 4px 0 20px; }
+.demo-note { margin-top: 16px; text-align: center; font-size: .9rem; background: var(--cream); border-radius: 12px; padding: 12px; }
+
+/* about / contact */
+.about-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+.story-art { background: linear-gradient(135deg, #FFD9C4, #FFEBDD); border-radius: 32px; aspect-ratio: 1.1; display: grid; place-items: center; font-size: 8rem; }
+.stat-band { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: center; }
+.stat-band div { background: var(--orange); color: #fff; padding: 26px 10px; border-radius: var(--r); }
+.stat-band b { font: 600 2.3rem var(--head); display: block; }
+.team { text-align: center; }
+.team .face { width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 12px; display: grid; place-items: center; font-size: 4rem; border: 5px solid #fff; box-shadow: var(--shadow); }
+.team p { color: var(--orange-d); font-weight: 800; font-size: .9rem; }
+.award { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 22px; text-align: center; }
+.award span { font-size: 2.8rem; display: block; }
+.timeline { border-left: 3px solid var(--orange); padding-left: 24px; }
+.timeline > div { position: relative; margin-bottom: 22px; }
+.timeline > div::before { content: ''; position: absolute; left: -33px; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: var(--orange); border: 3px solid var(--cream); }
+.timeline b { font-family: var(--head); color: var(--orange-d); font-size: 1.1rem; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.info-row { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; }
+.info-row .ic { width: 46px; height: 46px; border-radius: 14px; background: var(--orange-l); display: grid; place-items: center; font-size: 1.3rem; flex: none; }
+.map { width: 100%; height: 300px; border: 0; border-radius: var(--r); }
+.hours td { padding: 6px 0; } .hours td:last-child { text-align: right; font-weight: 700; }
+.hours tr.today { color: var(--orange-d); font-weight: 800; }
+details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; }
+summary { font-weight: 800; cursor: pointer; }
+details p { margin-top: 8px; color: var(--brown-2); }
+
+/* footer & misc */
+.site-footer { background: var(--brown); color: #F3E6DA; padding: 54px 0 0; margin-top: 40px; }
+.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 30px; }
+.site-footer h4 { color: #fff; margin-bottom: 12px; font-size: 1.15rem; }
+.site-footer a, .site-footer p { display: block; margin-bottom: 7px; opacity: .85; font-size: .95rem; }
+.site-footer a:hover { color: var(--orange); opacity: 1; }
+.site-footer .logo { opacity: 1; margin-bottom: 10px; }
+.copy { text-align: center; padding: 22px; margin-top: 30px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: .85rem; opacity: .7; }
+.to-top { position: fixed; right: 20px; bottom: 20px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--orange); color: #fff; font-size: 1.3rem; cursor: pointer; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: .3s; z-index: 40; }
+.to-top.show { opacity: 1; pointer-events: auto; }
+#toasts { position: fixed; top: 84px; right: 16px; z-index: 200; display: flex; flex-direction: column; gap: 8px; }
+.toast { background: var(--brown); color: #fff; padding: 12px 20px; border-radius: 14px; font-weight: 700; box-shadow: var(--shadow); animation: slide .3s; max-width: 320px; }
+.toast.ok { background: var(--green); } .toast.err { background: var(--red); }
+.toast.out { opacity: 0; transform: translateX(30px); transition: .3s; }
+@keyframes slide { from { opacity: 0; transform: translateX(30px); } }
+.reveal { opacity: 0; transform: translateY(24px); transition: .7s; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* responsive */
+@media (max-width: 1000px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .cart-layout, .acc-layout { grid-template-columns: 1fr; }
+  .summary, .acc-side { position: static; }
+}
+@media (max-width: 860px) {
+  .burger { display: block; }
+  .nav-links { position: absolute; top: 70px; left: 0; right: 0; background: var(--cream); flex-direction: column; padding: 12px 4%; border-bottom: 1px solid var(--line); display: none; }
+  .nav-links.open { display: flex; }
+  .hero-grid, .product, .about-hero, .contact-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 30px; }
+  .hero-art { max-width: 340px; order: -1; }
+  .nav-user { display: none; }
+}
+@media (max-width: 560px) {
+  .grid-4, .grid-3, .grid-2, .form-grid, .stat-band { grid-template-columns: 1fr; }
+  .stat-band { grid-template-columns: 1fr 1fr; }
+  .cart-item { grid-template-columns: 64px 1fr; }
+  .cart-item .thumb { width: 64px; height: 64px; font-size: 2rem; }
+  .cart-item .line-total { grid-column: 1/-1; text-align: left; }
+  .foot-grid { grid-template-columns: 1fr; }
+  .nutri { grid-template-columns: 1fr 1fr; }
+  .t-step { font-size: .68rem; }
+  .t-step i { width: 40px; height: 40px; }
+  .tracker::before, .tracker .bar { top: 18px; }
+  .cta-band { padding: 28px; }
+  .modal { padding: 26px; }
+}
+
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main id="view"></main>
+<div id="site-footer"></div>
+<template id="tpl-index">
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">🔥 Free delivery on orders above ₹499</span>
+      <h1>Craving something <span>delicious?</span></h1>
+      <p class="lead">Order from the best restaurants around you. Piping hot, freshly made and at your door in minutes.</p>
+      <form class="search-bar" id="heroSearch">
+        <input type="search" id="heroQ" placeholder="Search for biryani, pizza, dosa…" aria-label="Search dishes">
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <div class="hero-stats">
+        <div><b>8+</b>Restaurants</div>
+        <div><b>40+</b>Dishes</div>
+        <div><b>25 min</b>Avg. delivery</div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="plate"><span>🍜</span></div>
+      <div class="float f1">🍕</div><div class="float f2">🍔</div><div class="float f3">🥗</div><div class="float f4">🍰</div>
+      <div class="hero-card hc1">⭐ 4.8 Customer rating</div>
+      <div class="hero-card hc2">🛵 Arrives in 25 min</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-head"><div><h2>What are you in the mood for?</h2><p>Pick a cuisine to see the restaurants.</p></div></div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="section alt" id="offers">
+  <div class="container">
+    <div class="section-head"><div><h2>Special offers 🎁</h2><p>Tap "Apply" and the coupon is saved for your next checkout.</p></div></div>
+    <div class="grid-4" id="offerGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="featured">
+  <div class="container">
+    <div class="section-head"><div><h2>Featured dishes</h2><p>The most-loved plates this week.</p></div><a class="btn btn-outline btn-sm" href="#/menu">See full menu →</a></div>
+    <div class="grid-4" id="featuredGrid"></div>
+  </div>
+</section>
+
+<section class="section alt" id="top-restaurants">
+  <div class="container">
+    <div class="section-head"><div><h2>Top-rated restaurants</h2><p>Rated highest by hungry people like you.</p></div><a class="btn btn-outline btn-sm" href="#/restaurants">All restaurants →</a></div>
+    <div class="grid-4" id="topRest"></div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-head"><div><h2>How FreshBite works</h2></div></div>
+    <div class="grid-3">
+      <div class="step"><div class="num">🔍</div><h3>1. Choose</h3><p>Browse restaurants and filter by Veg, Non-Veg or Vegan.</p></div>
+      <div class="step"><div class="num">🛒</div><h3>2. Order</h3><p>Add dishes, apply a coupon and pay the way you like.</p></div>
+      <div class="step"><div class="num">🛵</div><h3>3. Enjoy</h3><p>Track your order live and dig in while it's hot.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head"><div><h2>Happy tummies 💬</h2></div></div>
+    <div class="grid-3">
+      <div class="quote"><div class="st">★★★★★</div><p>The biryani arrived piping hot and the tracking was spot on. My new Friday ritual!</p><b>Meera S.</b></div>
+      <div class="quote"><div class="st">★★★★★</div><p>Love the dietary filters. Finding vegan food has never been this easy.</p><b>Rohan K.</b></div>
+      <div class="quote"><div class="st">★★★★☆</div><p>Great coupons and super quick delivery. The masala dosa is unbeatable.</p><b>Ananya P.</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <div><h2>Get ₹50 off your first order</h2><p>Join the FreshBite newsletter for weekly deals.</p></div>
+      <form id="news"><input type="email" placeholder="you@example.com" required><button class="btn" type="submit">Subscribe</button></form>
+    </div>
+  </div>
+</section>
+
+</template>
+<template id="tpl-restaurants">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="#/index">Home</a> / Restaurants</div>
+  <h1>Restaurants near you 🍽️</h1>
+  <p>Filter by cuisine, rating and price to find your next favourite.</p>
+</div></div>
+
+<section class="section" style="padding-top:20px">
+  <div class="container">
+    <div class="filters">
+      <div class="f"><label for="q">Search</label><input class="input" id="q" type="search" placeholder="Restaurant or cuisine"></div>
+      <div class="f"><label for="cuisine">Cuisine</label><select class="select" id="cuisine"><option value="">All cuisines</option></select></div>
+      <div class="f"><label for="rating">Rating</label>
+        <select class="select" id="rating"><option value="0">Any</option><option value="4.5">4.5+ ★</option><option value="4.3">4.3+ ★</option><option value="4">4.0+ ★</option></select></div>
+      <div class="f"><label for="price">Price</label>
+        <select class="select" id="price"><option value="0">Any</option><option value="1">₹ Budget</option><option value="2">₹₹ Mid-range</option><option value="3">₹₹₹ Premium</option></select></div>
+      <div class="f"><label for="sort">Sort by</label>
+        <select class="select" id="sort"><option value="rating">Top rated</option><option value="time">Fastest delivery</option><option value="priceLow">Price: low to high</option><option value="priceHigh">Price: high to low</option></select></div>
+      <button class="btn btn-outline btn-sm" id="reset">Reset</button>
+    </div>
+    <div class="result-line" id="count"></div>
+    <div class="grid-4" id="grid"></div>
+  </div>
+</section>
+
+</template>
+<template id="tpl-menu">
+<div class="page-head"><div class="container" id="head"></div></div>
+
+<section class="section" style="padding-top:20px">
+  <div class="container">
+    <div class="chips" id="dietChips">
+      <button class="chip active" data-d="">All</button>
+      <button class="chip" data-d="veg">🟢 Veg</button>
+      <button class="chip" data-d="nonveg">🔴 Non-Veg</button>
+      <button class="chip" data-d="vegan">🌱 Vegan</button>
+      <button class="chip" data-d="gf">🌾 Gluten-Free</button>
+    </div>
+    <div class="filters">
+      <div class="f" style="flex:2"><label for="q">Search dishes</label><input class="input" id="q" type="search" placeholder="Try &quot;paneer&quot; or &quot;noodles&quot;"></div>
+      <div class="f"><label for="rest">Restaurant</label><select class="select" id="rest"><option value="">All restaurants</option></select></div>
+      <div class="f"><label for="sort">Sort by</label><select class="select" id="sort"><option value="pop">Popular</option><option value="rating">Top rated</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+      <div class="f"><label for="max">Max price: <span id="maxv"></span></label><input type="range" id="max" min="100" max="600" step="50" value="600" style="accent-color:var(--orange)"></div>
+    </div>
+    <div class="result-line" id="count"></div>
+    <div class="grid-4" id="grid"></div>
+  </div>
+</section>
+
+</template>
+<template id="tpl-product">
+<section class="section" style="padding-top:30px">
+  <div class="container" id="root"></div>
+</section>
+</template>
+<template id="tpl-cart">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="#/index">Home</a> / Cart</div>
+  <h1>Your cart 🛒</h1>
+</div></div>
+<section class="section" style="padding-top:20px">
+  <div class="container" id="root"></div>
+</section>
+</template>
+<template id="tpl-checkout">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="#/index">Home</a> / <a href="#/cart">Cart</a> / Checkout</div>
+  <h1>Checkout 💳</h1>
+</div></div>
+<section class="section" style="padding-top:20px">
+  <div class="container cart-layout">
+    <div class="stack">
+      <div class="panel">
+        <div class="step-title"><span class="n">1</span><h3 style="margin:0">Delivery address</h3></div>
+        <div id="addrList"></div>
+        <button class="link" id="toggleAddr" type="button">+ Add a new address</button>
+        <form id="addrForm" class="hidden" style="margin-top:14px" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="a_label">Label</label><select class="select" id="a_label"><option>Home</option><option>Work</option><option>Other</option></select></div>
+            <div class="field"><label for="a_phone">Phone</label><input class="input" id="a_phone" inputmode="numeric" placeholder="10-digit mobile"></div>
+          </div>
+          <div class="field"><label for="a_line">Address</label><input class="input" id="a_line" placeholder="Flat / street / landmark"></div>
+          <div class="form-grid">
+            <div class="field"><label for="a_city">City</label><input class="input" id="a_city"></div>
+            <div class="field"><label for="a_pin">PIN code</label><input class="input" id="a_pin" inputmode="numeric" maxlength="6"></div>
+          </div>
+          <div class="err" id="a_err"></div>
+          <button class="btn btn-sm" type="submit">Save address</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="step-title"><span class="n">2</span><h3 style="margin:0">Delivery time</h3></div>
+        <div id="slots"></div>
+      </div>
+
+      <div class="panel">
+        <div class="step-title"><span class="n">3</span><h3 style="margin:0">Payment method</h3></div>
+        <label class="opt"><input type="radio" name="pay" value="card" checked><div><b>💳 Credit / Debit card</b><small>Visa, Mastercard, RuPay</small></div></label>
+        <div class="pay-panel" data-for="card">
+          <div class="field"><label for="c_num">Card number</label><input class="input" id="c_num" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="19"></div>
+          <div class="form-grid">
+            <div class="field"><label for="c_exp">Expiry (MM/YY)</label><input class="input" id="c_exp" placeholder="08/29" maxlength="5"></div>
+            <div class="field"><label for="c_cvv">CVV</label><input class="input" id="c_cvv" type="password" inputmode="numeric" maxlength="3" placeholder="•••"></div>
+          </div>
+          <small class="dim">Demo only. Any 16-digit number works; one ending in 0000 simulates a declined card.</small>
+        </div>
+        <label class="opt" style="margin-top:10px"><input type="radio" name="pay" value="upi"><div><b>📱 UPI</b><small>Google Pay, PhonePe, Paytm…</small></div></label>
+        <div class="pay-panel hidden" data-for="upi"><div class="field" style="margin:0"><label for="u_id">UPI ID</label><input class="input" id="u_id" placeholder="name@bank"></div></div>
+        <label class="opt" style="margin-top:10px"><input type="radio" name="pay" value="wallet"><div><b>👛 FreshBite Wallet</b><small>Balance: ₹500 (demo)</small></div></label>
+        <label class="opt"><input type="radio" name="pay" value="cod"><div><b>💵 Cash on delivery</b><small>Pay when your food arrives</small></div></label>
+        <div class="err" id="p_err"></div>
+      </div>
+    </div>
+
+    <aside class="panel summary">
+      <h3>Order summary</h3>
+      <div id="items"></div>
+      <hr style="border:0;border-top:1px dashed var(--line);margin:12px 0">
+      <div id="sums"></div>
+      <button class="btn btn-block" id="place" style="margin-top:14px">Place order</button>
+      <p class="dim" style="font-size:.8rem;text-align:center;margin-top:8px">🔒 Simulated payment – no real money is charged.</p>
+    </aside>
+  </div>
+</section>
+</template>
+<template id="tpl-account">
+<div class="page-head"><div class="container"><h1>My account 👤</h1></div></div>
+<section class="section" style="padding-top:20px">
+  <div class="container acc-layout">
+    <aside class="acc-side">
+      <div class="who"><div class="avatar" id="av"></div><b id="wn"></b><div class="dim" style="font-size:.85rem" id="we"></div></div>
+      <button class="tab" data-tab="profile">👤 Profile</button>
+      <button class="tab" data-tab="orders">📦 Order history</button>
+      <button class="tab" data-tab="addresses">📍 Saved addresses</button>
+      <button class="tab" data-tab="wishlist">♡ Wishlist</button>
+      <button class="tab" id="logout" style="color:var(--red)">↩ Log out</button>
+    </aside>
+    <div id="main"></div>
+  </div>
+</section>
+</template>
+<template id="tpl-login">
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Welcome to FreshBite 🍊</h1>
+    <p class="sub">Log in to order, track and save your favourites.</p>
+    <div class="tabs"><button class="active" data-t="login">Login</button><button data-t="register">Register</button></div>
+
+    <form id="login" novalidate>
+      <div class="field"><label for="l_email">Email</label><input class="input" id="l_email" type="email" autocomplete="email"></div>
+      <div class="field"><label for="l_pass">Password</label><input class="input" id="l_pass" type="password" autocomplete="current-password"></div>
+      <div class="err" id="l_err"></div>
+      <button class="btn btn-block" type="submit">Log in</button>
+      <div class="demo-note">Just exploring? <button type="button" class="link" id="demo">Use the demo account</button></div>
+    </form>
+
+    <form id="register" class="hidden" novalidate>
+      <div class="field"><label for="r_name">Full name</label><input class="input" id="r_name" autocomplete="name"></div>
+      <div class="form-grid">
+        <div class="field"><label for="r_email">Email</label><input class="input" id="r_email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="r_phone">Phone</label><input class="input" id="r_phone" inputmode="numeric" maxlength="10"></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label for="r_pass">Password</label><input class="input" id="r_pass" type="password" autocomplete="new-password"></div>
+        <div class="field"><label for="r_pass2">Confirm password</label><input class="input" id="r_pass2" type="password" autocomplete="new-password"></div>
+      </div>
+      <div class="err" id="r_err"></div>
+      <button class="btn btn-block" type="submit">Create account</button>
+    </form>
+    <p class="dim center" style="font-size:.8rem;margin-top:16px">Simulated login – data stays in your browser (localStorage).</p>
+  </div>
+</div>
+</template>
+<template id="tpl-about">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="#/index">Home</a> / About</div>
+  <h1>Our story 🍊</h1><p>Born in a tiny kitchen. Fuelled by a love of good food.</p>
+</div></div>
+
+<section class="section">
+  <div class="container about-hero">
+    <div class="story-art">👩‍🍳</div>
+    <div>
+      <span class="eyebrow">Since 2019</span>
+      <h2 style="font-size:2.2rem;margin-bottom:14px">Food that feels like home</h2>
+      <p style="margin-bottom:12px">FreshBite started when two friends got tired of cold, late deliveries. They teamed up with their favourite neighbourhood kitchens and promised one thing: <b>food that arrives as good as it left the stove.</b></p>
+      <p style="margin-bottom:12px">Today we partner with local restaurants, home chefs and dessert artists, and our riders deliver thousands of meals every week, always with a smile.</p>
+      <p>We believe great food is about people, so we pay restaurants fairly, riders generously and never compromise on freshness.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="stat-band">
+      <div><b>50K+</b>Happy customers</div><div><b>8</b>Partner kitchens</div><div><b>1M+</b>Meals delivered</div><div><b>4.8★</b>Average rating</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-2" style="align-items:start">
+    <div><div class="section-head"><h2>Our journey</h2></div>
+      <div class="timeline">
+        <div><b>2019</b><p>FreshBite launches with 3 restaurants and 2 riders.</p></div>
+        <div><b>2021</b><p>Introduced dietary filters: Veg, Non-Veg, Vegan and Gluten-Free.</p></div>
+        <div><b>2023</b><p>Live order tracking and scheduled delivery go live.</p></div>
+        <div><b>2025</b><p>Crossed one million meals delivered. 🎉</p></div>
+      </div></div>
+    <div><div class="section-head"><h2>What we stand for</h2></div>
+      <div class="stack">
+        <div class="panel"><h3>🌿 Fresh, always</h3><p>Every dish is cooked after you order. No reheating, ever.</p></div>
+        <div class="panel"><h3>🤝 Fair to everyone</h3><p>Fair commissions for restaurants and fair pay for riders.</p></div>
+        <div class="panel"><h3>♻️ Kinder packaging</h3><p>Compostable boxes and cutlery only when you ask for it.</p></div>
+      </div></div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head"><div><h2>Meet the team</h2><p>The people behind your next favourite meal.</p></div></div>
+    <div class="grid-4">
+      <div class="team"><div class="face" style="background:#FFE3CF">👩‍🍳</div><h3>Aditi Rao</h3><p>Founder &amp; Head Chef</p></div>
+      <div class="team"><div class="face" style="background:#DDF2D1">👨‍💻</div><h3>Karan Mehta</h3><p>Co-founder &amp; CTO</p></div>
+      <div class="team"><div class="face" style="background:#E3E6FF">👩‍💼</div><h3>Sana Iyer</h3><p>Head of Partnerships</p></div>
+      <div class="team"><div class="face" style="background:#FFD6E5">🧑‍🎨</div><h3>Dev Nair</h3><p>Creative Director</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><h2>Awards &amp; recognition 🏆</h2></div></div>
+    <div class="grid-4">
+      <div class="award"><span>🏆</span><b>Best Food Delivery App</b><p class="dim">Foodie Awards 2024</p></div>
+      <div class="award"><span>🌟</span><b>Customer Choice</b><p class="dim">Urban Eats 2023</p></div>
+      <div class="award"><span>🌱</span><b>Green Packaging Pioneer</b><p class="dim">EcoServe 2025</p></div>
+      <div class="award"><span>⚡</span><b>Fastest Delivery</b><p class="dim">City Rankings 2024</p></div>
+    </div>
+    <p class="dim center" style="margin-top:18px;font-size:.85rem">Fictional story and awards written for this demo project.</p>
+  </div>
+</section>
+
+</template>
+<template id="tpl-contact">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="#/index">Home</a> / Contact</div>
+  <h1>Say hello 👋</h1><p>Questions, feedback or a cheeky food joke? We'd love to hear it.</p>
+</div></div>
+
+<section class="section" style="padding-top:20px">
+  <div class="container contact-grid">
+    <div class="stack">
+      <div class="panel">
+        <h3>Get in touch</h3>
+        <div class="info-row"><div class="ic">📍</div><div><b>Visit us</b><div class="dim">12 Spice Lane, MG Road, Bengaluru 560001</div></div></div>
+        <div class="info-row"><div class="ic">📞</div><div><b>Call us</b><div class="dim">+91 98765 43210</div></div></div>
+        <div class="info-row"><div class="ic">✉️</div><div><b>Email</b><div class="dim">hello@freshbite.demo</div></div></div>
+      </div>
+      <div class="panel">
+        <h3>Opening hours</h3>
+        <table class="hours" style="width:100%" id="hours"></table>
+      </div>
+      <iframe class="map" title="FreshBite location map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=77.595%2C12.968%2C77.62%2C12.985&amp;layer=mapnik&amp;marker=12.9755%2C77.6068"></iframe>
+    </div>
+
+    <div class="stack">
+      <div class="panel">
+        <h3>Send us a message</h3>
+        <form id="cf" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="c_name">Name</label><input class="input" id="c_name"></div>
+            <div class="field"><label for="c_email">Email</label><input class="input" id="c_email" type="email"></div>
+          </div>
+          <div class="field"><label for="c_sub">Subject</label>
+            <select class="select" id="c_sub"><option>General enquiry</option><option>Order issue</option><option>Restaurant partnership</option><option>Feedback</option></select></div>
+          <div class="field"><label for="c_msg">Message</label><textarea id="c_msg" placeholder="Tell us how we can help…"></textarea></div>
+          <div class="err" id="c_err"></div>
+          <button class="btn" type="submit">Send message ✈️</button>
+        </form>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px">Quick answers</h3>
+        <details><summary>How long does delivery take?</summary><p>Most orders arrive in 20–40 minutes. You can also schedule a delivery slot at checkout.</p></details>
+        <details><summary>Can I cancel or change my order?</summary><p>Contact us within 2 minutes of ordering and we'll do our best before the kitchen starts cooking.</p></details>
+        <details><summary>Which payment methods do you accept?</summary><p>Cards, UPI, FreshBite Wallet and cash on delivery. (In this demo, payments are simulated.)</p></details>
+        <details><summary>Do you offer vegan and gluten-free options?</summary><p>Yes! Use the diet filters on the Menu page to find them instantly.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+</template>
+<script>
+/* ============================================================
+   FreshBite – data layer (no database: plain JS arrays/objects)
+   ============================================================ */
+
+const RESTAURANTS = [
+  { id: 1, name: 'Spice Route',   cuisine: 'North Indian',  emoji: '🍛', rating: 4.6, price: 2, time: 30, color: '#FFE3CF', tagline: 'Slow-cooked curries & fresh tandoor breads', offer: '20% OFF up to ₹120' },
+  { id: 2, name: 'Napoli Oven',   cuisine: 'Italian',       emoji: '🍕', rating: 4.5, price: 2, time: 35, color: '#FFEBDD', tagline: 'Wood-fired pizza & handmade pasta',          offer: 'Free garlic bread over ₹499' },
+  { id: 3, name: 'Dragon Wok',    cuisine: 'Chinese',       emoji: '🥡', rating: 4.3, price: 2, time: 25, color: '#FFD9C4', tagline: 'Smoky wok-tossed street favourites',          offer: 'Flat ₹50 OFF' },
+  { id: 4, name: 'Green Bowl',    cuisine: 'Healthy',       emoji: '🥗', rating: 4.7, price: 2, time: 20, color: '#FFE6D2', tagline: 'Fresh bowls, wraps & cold-pressed drinks',    offer: 'Free smoothie over ₹599' },
+  { id: 5, name: 'Burger Barn',   cuisine: 'American',      emoji: '🍔', rating: 4.2, price: 1, time: 20, color: '#FFDCC2', tagline: 'Juicy smash burgers & loaded fries',          offer: 'Buy 1 Get 1 on fries' },
+  { id: 6, name: 'Madras Tiffin', cuisine: 'South Indian',  emoji: '🥞', rating: 4.8, price: 1, time: 25, color: '#FFEEDF', tagline: 'Crispy dosas, fluffy idlis, filter coffee',   offer: 'Free filter coffee over ₹299' },
+  { id: 7, name: 'Sweet Tooth',   cuisine: 'Desserts',      emoji: '🍰', rating: 4.4, price: 1, time: 20, color: '#FFD6BC', tagline: 'Cakes, kulfis and gooey chocolate things',    offer: '15% OFF desserts' },
+  { id: 8, name: 'Tokyo Bites',   cuisine: 'Japanese',      emoji: '🍣', rating: 4.5, price: 3, time: 40, color: '#FFE8D6', tagline: 'Sushi, ramen and Japanese comfort food',      offer: 'Free miso soup over ₹799' }
+];
+
+const CUISINE_EMOJI = {
+  'North Indian': '🍛', 'Italian': '🍕', 'Chinese': '🥡', 'Healthy': '🥗',
+  'American': '🍔', 'South Indian': '🥞', 'Desserts': '🍰', 'Japanese': '🍣'
+};
+
+/* [id, restaurantId, name, price, emoji, diet, glutenFree, [cal, protein, carbs, fat], ingredients, description, popular] */
+const RAW_MENU = [
+  [1, 1, 'Butter Chicken', 349, '🍗', 'nonveg', true, [520, 32, 14, 36], 'Chicken, tomato, butter, cream, kasuri methi, ginger, garlic, spices', 'Tandoori chicken simmered in a silky, mildly spiced tomato-butter gravy.', true],
+  [2, 1, 'Paneer Tikka Masala', 299, '🧀', 'veg', true, [440, 22, 16, 30], 'Paneer, bell peppers, onion, tomato, cream, yogurt, garam masala', 'Charred paneer cubes in a rich, smoky onion-tomato masala.', true],
+  [3, 1, 'Dal Makhani', 239, '🍲', 'veg', true, [360, 14, 34, 18], 'Black lentils, kidney beans, butter, cream, tomato, spices', 'Black lentils slow-cooked overnight until creamy and deeply comforting.', false],
+  [4, 1, 'Garlic Naan (2 pcs)', 79, '🫓', 'veg', false, [280, 8, 46, 7], 'Refined flour, yogurt, garlic, butter, coriander', 'Soft tandoor-baked naan brushed with garlic butter.', false],
+  [5, 1, 'Chicken Biryani', 329, '🍚', 'nonveg', true, [610, 30, 70, 22], 'Basmati rice, chicken, saffron, fried onion, mint, yogurt, whole spices', 'Fragrant dum-style biryani layered with marinated chicken and saffron rice.', true],
+
+  [6, 2, 'Margherita Pizza', 299, '🍕', 'veg', false, [720, 28, 88, 26], 'Pizza dough, San Marzano tomato, mozzarella, basil, olive oil', 'Classic Neapolitan pizza with bubbling mozzarella and fresh basil.', true],
+  [7, 2, 'Pepperoni Pizza', 399, '🍕', 'nonveg', false, [850, 36, 90, 38], 'Pizza dough, tomato sauce, mozzarella, chicken pepperoni, oregano', 'Crisp-edged pizza loaded with spicy pepperoni slices.', false],
+  [8, 2, 'Penne Arrabbiata', 279, '🍝', 'vegan', false, [480, 14, 78, 12], 'Penne, tomato, garlic, red chilli, olive oil, parsley', 'Penne tossed in a fiery garlic-tomato sauce. Entirely plant-based.', false],
+  [9, 2, 'Garlic Bread', 149, '🥖', 'veg', false, [310, 8, 40, 13], 'Baguette, garlic butter, parsley, mozzarella', 'Toasted baguette slices with garlic butter and melted cheese.', false],
+  [10, 2, 'Tiramisu', 219, '🍮', 'veg', false, [430, 7, 42, 25], 'Mascarpone, espresso, ladyfingers, cocoa, cream', 'Espresso-soaked sponge layered with whipped mascarpone.', false],
+
+  [11, 3, 'Veg Hakka Noodles', 199, '🍜', 'vegan', false, [420, 10, 70, 11], 'Noodles, cabbage, carrot, spring onion, soy sauce, garlic', 'Wok-tossed noodles with crunchy vegetables and a smoky finish.', false],
+  [12, 3, 'Chilli Chicken', 279, '🌶️', 'nonveg', false, [480, 34, 24, 26], 'Chicken, green chilli, capsicum, onion, soy sauce, garlic', 'Crispy chicken tossed in a sticky, spicy Indo-Chinese sauce.', true],
+  [13, 3, 'Veg Manchurian', 229, '🥡', 'veg', false, [390, 9, 45, 19], 'Cabbage, carrot, cornflour, ginger, garlic, soy sauce', 'Golden veggie dumplings in a tangy, garlicky Manchurian gravy.', false],
+  [14, 3, 'Steamed Veg Momos', 149, '🥟', 'veg', false, [260, 8, 40, 7], 'Refined flour, cabbage, carrot, ginger, garlic, spring onion', 'Eight juicy dumplings served with fiery red chutney.', true],
+  [15, 3, 'Schezwan Fried Rice', 219, '🍚', 'vegan', false, [480, 10, 82, 12], 'Rice, schezwan sauce, beans, carrot, spring onion, garlic', 'Fluffy fried rice with a bold Schezwan kick.', false],
+
+  [16, 4, 'Quinoa Power Bowl', 329, '🥗', 'vegan', true, [410, 16, 56, 14], 'Quinoa, chickpeas, avocado, kale, cherry tomato, tahini dressing', 'Protein-packed quinoa bowl with roasted chickpeas and tahini.', true],
+  [17, 4, 'Avocado Toast', 249, '🥑', 'vegan', false, [350, 9, 38, 19], 'Sourdough, avocado, lemon, chilli flakes, seeds, olive oil', 'Smashed avocado on toasted sourdough with a squeeze of lemon.', false],
+  [18, 4, 'Grilled Chicken Salad', 299, '🥙', 'nonveg', true, [340, 38, 14, 15], 'Grilled chicken, lettuce, cucumber, cherry tomato, olives, lemon dressing', 'Lean grilled chicken over crisp greens with lemon-olive dressing.', false],
+  [19, 4, 'Green Detox Smoothie', 169, '🥤', 'vegan', true, [190, 4, 38, 3], 'Spinach, apple, cucumber, mint, lemon, ginger', 'Cold-pressed green goodness to start (or fix) your day.', false],
+  [20, 4, 'Falafel Wrap', 229, '🌯', 'vegan', false, [450, 15, 58, 17], 'Chickpea falafel, hummus, pickled onion, lettuce, whole-wheat wrap', 'Crispy falafel, creamy hummus and crunchy veg in a warm wrap.', false],
+
+  [21, 5, 'Smash Chicken Burger', 249, '🍔', 'nonveg', false, [640, 32, 50, 34], 'Brioche bun, chicken patty, cheddar, pickles, lettuce, house sauce', 'Double-smashed chicken patty with melted cheddar and house sauce.', true],
+  [22, 5, 'Veggie Crunch Burger', 199, '🍔', 'veg', false, [520, 14, 62, 24], 'Bun, veg patty, lettuce, tomato, onion, mayo', 'Crunchy corn-and-potato patty with fresh veggies.', false],
+  [23, 5, 'Loaded Fries', 149, '🍟', 'veg', true, [480, 6, 58, 25], 'Potato, cheese sauce, jalapeño, herbs, peri-peri seasoning', 'Crispy fries smothered in cheese sauce and jalapeños.', true],
+  [24, 5, 'Crispy Chicken Wings', 259, '🍗', 'nonveg', true, [560, 36, 12, 40], 'Chicken wings, buffalo sauce, garlic, paprika', 'Six wings tossed in tangy buffalo sauce, served with a cool dip.', false],
+  [25, 5, 'Chocolate Shake', 179, '🥤', 'veg', true, [420, 9, 58, 17], 'Milk, chocolate ice cream, cocoa, whipped cream', 'Thick, frosty chocolate shake topped with whipped cream.', false],
+
+  [26, 6, 'Masala Dosa', 129, '🥞', 'vegan', true, [380, 8, 58, 12], 'Rice, urad dal, potato, onion, mustard seeds, curry leaves', 'Paper-thin crispy dosa stuffed with spiced potato masala.', true],
+  [27, 6, 'Idli Sambar (3 pcs)', 99, '🍘', 'vegan', true, [250, 9, 46, 3], 'Rice, urad dal, toor dal, vegetables, tamarind, sambar powder', 'Cloud-soft idlis with piping-hot sambar and coconut chutney.', false],
+  [28, 6, 'Medu Vada (2 pcs)', 89, '🍩', 'vegan', true, [290, 10, 30, 15], 'Urad dal, black pepper, curry leaves, ginger, green chilli', 'Crisp outside, fluffy inside lentil doughnuts.', false],
+  [29, 6, 'Chicken Chettinad', 319, '🍛', 'nonveg', true, [470, 34, 12, 30], 'Chicken, black pepper, coconut, fennel, curry leaves, red chilli', 'Peppery Chettinad-style chicken with roasted spices.', false],
+  [30, 6, 'Filter Coffee', 59, '☕', 'veg', true, [90, 3, 10, 4], 'Coffee decoction, milk, sugar', 'Strong, frothy South Indian filter coffee in a classic tumbler.', true],
+
+  [31, 7, 'Molten Choco Lava', 169, '🍫', 'veg', false, [450, 6, 52, 25], 'Dark chocolate, butter, eggs, flour, sugar', 'Warm cake with a gooey molten chocolate centre.', true],
+  [32, 7, 'Gulab Jamun (4 pcs)', 119, '🍡', 'veg', false, [380, 5, 60, 13], 'Khoya, cardamom, sugar syrup, rose water', 'Soft milk dumplings soaked in cardamom-rose syrup.', false],
+  [33, 7, 'New York Cheesecake', 229, '🍰', 'veg', false, [480, 8, 44, 30], 'Cream cheese, biscuit base, cream, vanilla, berry compote', 'Dense, creamy baked cheesecake with berry compote.', false],
+  [34, 7, 'Vegan Brownie', 149, '🧁', 'vegan', false, [360, 5, 52, 16], 'Dark chocolate, oat milk, flour, walnuts, cocoa', 'Fudgy, dairy-free brownie with crunchy walnuts.', false],
+  [35, 7, 'Mango Kulfi', 99, '🍦', 'veg', true, [210, 5, 30, 8], 'Milk, mango pulp, cardamom, pistachio', 'Traditional frozen dessert with real Alphonso mango.', false],
+
+  [36, 8, 'Salmon Nigiri (6 pcs)', 549, '🍣', 'nonveg', true, [300, 22, 40, 5], 'Sushi rice, fresh salmon, wasabi, pickled ginger', 'Hand-pressed nigiri topped with silky fresh salmon.', true],
+  [37, 8, 'Veg Sushi Roll', 349, '🍙', 'vegan', true, [280, 6, 54, 4], 'Sushi rice, nori, cucumber, avocado, carrot, sesame', 'Eight-piece roll packed with crunchy vegetables and avocado.', false],
+  [38, 8, 'Chicken Katsu Curry', 429, '🍛', 'nonveg', false, [720, 34, 80, 28], 'Panko chicken cutlet, Japanese curry sauce, rice, pickles', 'Crispy chicken cutlet over rice with mild, sweet Japanese curry.', false],
+  [39, 8, 'Miso Soup', 129, '🥣', 'vegan', false, [80, 6, 8, 3], 'Miso paste, tofu, wakame, spring onion, dashi', 'Warming miso broth with tofu and seaweed.', false],
+  [40, 8, 'Tonkotsu Ramen', 449, '🍜', 'nonveg', false, [650, 30, 70, 26], 'Ramen noodles, pork-style broth, egg, nori, spring onion, sesame oil', 'Rich, slow-simmered broth with springy noodles and a soft egg.', true]
+];
+
+const MENU = RAW_MENU.map(r => ({
+  id: r[0], rid: r[1], name: r[2], price: r[3], emoji: r[4], diet: r[5], gf: r[6],
+  nutrition: { cal: r[7][0], protein: r[7][1], carbs: r[7][2], fat: r[7][3] },
+  ingredients: r[8].split(',').map(s => s.trim()),
+  desc: r[9], popular: r[10],
+  rating: +(4 + ((r[0] * 7) % 10) / 10).toFixed(1),
+  reviews: 40 + (r[0] * 13) % 160
+}));
+
+const COUPONS = [
+  { code: 'FRESH20',   type: 'percent',  value: 20,  cap: 120, min: 299, text: '20% off up to ₹120 on orders above ₹299' },
+  { code: 'WELCOME50', type: 'flat',     value: 50,  min: 199, text: 'Flat ₹50 off on orders above ₹199' },
+  { code: 'FREEDEL',   type: 'delivery', value: 0,   min: 149, text: 'Free delivery on orders above ₹149' },
+  { code: 'FEAST100',  type: 'flat',     value: 100, min: 799, text: 'Flat ₹100 off on orders above ₹799' }
+];
+
+const getItem = id => MENU.find(m => m.id === +id);
+const getRest = id => RESTAURANTS.find(r => r.id === +id);
+
+/* ============================================================
+   FreshBite – shared app logic
+   localStorage keys (prefixed fb_): cart, coupon, user, users,
+   wish, orders, addresses, reviews, messages
+   ============================================================ */
+
+const FB = {
+  get(k, d) { try { const v = localStorage.getItem('fb_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('fb_' + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem('fb_' + k); } catch (e) {} }
+};
+const money = n => '₹' + Math.round(n).toLocaleString('en-IN');
+let params = new URLSearchParams('');
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const stars = r => '★'.repeat(Math.round(r)) + '☆'.repeat(5 - Math.round(r));
+
+/* ---------- toast ---------- */
+function toast(msg, type = '') {
+  let box = $('#toasts');
+  if (!box) { box = document.createElement('div'); box.id = 'toasts'; document.body.appendChild(box); }
+  const t = document.createElement('div');
+  t.className = 'toast ' + type; t.textContent = msg;
+  box.appendChild(t);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, 2400);
+}
+
+/* ---------- auth (simulated) ---------- */
+const currentUser = () => FB.get('user', null);
+function requireLogin() {
+  if (!currentUser()) {
+    location.hash = '#/login?next=' + encodeURIComponent(location.hash.slice(1));
+    return false;
+  }
+  return true;
+}
+function logout() { FB.del('user'); toast('Logged out. See you soon! 👋'); setTimeout(() => location.hash = '#/index', 600); }
+
+/* ---------- cart ---------- */
+const getCart = () => FB.get('cart', []);
+function saveCart(c) { FB.set('cart', c); updateBadges(); document.dispatchEvent(new Event('cartchange')); }
+function addToCart(id, qty = 1) {
+  const cart = getCart(); const row = cart.find(c => c.id === id);
+  if (row) row.qty += qty; else cart.push({ id, qty });
+  saveCart(cart);
+  toast('Added ' + getItem(id).name + ' to cart 🛒', 'ok');
+}
+function setQty(id, qty) {
+  let cart = getCart();
+  if (qty <= 0) cart = cart.filter(c => c.id !== id); else cart.find(c => c.id === id).qty = Math.min(qty, 20);
+  saveCart(cart);
+}
+function cartTotals() {
+  const cart = getCart(); let sub = 0, count = 0;
+  cart.forEach(c => { const it = getItem(c.id); if (it) { sub += it.price * c.qty; count += c.qty; } });
+  const code = FB.get('coupon', null);
+  const cp = COUPONS.find(x => x.code === code);
+  let discount = 0, freeDel = false, couponOk = false;
+  if (cp && sub >= cp.min) {
+    couponOk = true;
+    if (cp.type === 'percent') discount = Math.min(sub * cp.value / 100, cp.cap || 1e9);
+    else if (cp.type === 'flat') discount = cp.value;
+    else freeDel = true;
+  }
+  const delivery = sub === 0 ? 0 : (freeDel || sub >= 499 ? 0 : 40);
+  const tax = (sub - discount) * 0.05;
+  const total = Math.max(0, sub - discount + delivery + tax);
+  return { sub, count, discount, delivery, tax, total, coupon: cp, couponOk };
+}
+function applyCoupon(code) {
+  code = (code || '').trim().toUpperCase();
+  const cp = COUPONS.find(c => c.code === code);
+  if (!cp) { toast('Invalid coupon code', 'err'); return false; }
+  FB.set('coupon', code);
+  document.dispatchEvent(new Event('cartchange'));
+  const t = cartTotals();
+  if (t.sub && !t.couponOk) toast(code + ' saved – add ' + money(cp.min - t.sub) + ' more to use it', '');
+  else toast('Coupon ' + code + ' applied! 🎉', 'ok');
+  return true;
+}
+
+/* ---------- wishlist ---------- */
+const getWish = () => FB.get('wish', []);
+const isWished = id => getWish().includes(id);
+function toggleWish(id) {
+  let w = getWish(); const on = !w.includes(id);
+  w = on ? [...w, id] : w.filter(x => x !== id);
+  FB.set('wish', w); updateBadges();
+  toast(on ? 'Saved to wishlist ♥' : 'Removed from wishlist', on ? 'ok' : '');
+  document.dispatchEvent(new Event('wishchange'));
+  return on;
+}
+
+/* ---------- shared UI pieces ---------- */
+const dietLabel = { veg: 'Veg', nonveg: 'Non-Veg', vegan: 'Vegan' };
+const dietDot = d => `<span class="diet ${d}" title="${dietLabel[d]}"><i></i></span>`;
+const priceSym = n => '₹'.repeat(n) + '<span class="dim">' + '₹'.repeat(3 - n) + '</span>';
+
+function foodCard(it) {
+  const r = getRest(it.rid);
+  return `<article class="food-card">
+    <a class="food-img" href="#/product?id=${it.id}" style="background:${r.color}" aria-label="${esc(it.name)}">
+      <span class="emoji">${it.emoji}</span>
+      <span class="diet-corner">${dietDot(it.diet)}</span>
+    </a>
+    <button class="heart ${isWished(it.id) ? 'on' : ''}" data-wish="${it.id}" aria-label="Wishlist">${isWished(it.id) ? '♥' : '♡'}</button>
+    <div class="food-body">
+      <a href="#/restaurants" class="rest-name">${esc(r.name)}</a>
+      <h3><a href="#/product?id=${it.id}">${esc(it.name)}</a></h3>
+      <div class="tags">${it.gf ? '<span class="tag gf">Gluten-Free</span>' : ''}<span class="tag">${dietLabel[it.diet]}</span></div>
+      <div class="food-foot">
+        <div><strong class="price">${money(it.price)}</strong><div class="rate">★ ${it.rating} <span class="dim">(${it.reviews})</span></div></div>
+        <button class="btn btn-sm" data-add="${it.id}">Add +</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function restaurantCard(r) {
+  const n = MENU.filter(m => m.rid === r.id).length;
+  return `<a class="rest-card" href="#/menu?r=${r.id}">
+    <div class="rest-banner" style="background:${r.color}"><span class="emoji">${r.emoji}</span><span class="offer-pill">${esc(r.offer)}</span></div>
+    <div class="rest-body">
+      <div class="row-between"><h3>${esc(r.name)}</h3><span class="rating-badge">★ ${r.rating}</span></div>
+      <p class="dim">${esc(r.tagline)}</p>
+      <div class="meta"><span>${r.cuisine}</span><span>⏱ ${r.time} min</span><span>${priceSym(r.price)}</span><span>${n} dishes</span></div>
+    </div>
+  </a>`;
+}
+
+/* ---------- header / footer ---------- */
+function updateBadges() {
+  const c = getCart().reduce((s, x) => s + x.qty, 0), w = getWish().length;
+  $$('.cart-count').forEach(e => { e.textContent = c; e.style.display = c ? 'grid' : 'none'; });
+  $$('.wish-count').forEach(e => { e.textContent = w; e.style.display = w ? 'grid' : 'none'; });
+}
+function renderChrome() {
+  const cur = '#/' + (window._route || 'index');
+  const links = [['#/index', 'Home'], ['#/restaurants', 'Restaurants'], ['#/menu', 'Menu'], ['#/about', 'About'], ['#/contact', 'Contact']];
+  const u = currentUser();
+  const h = $('#site-header');
+  if (h) h.innerHTML = `<header class="site-header"><div class="container nav">
+    <a href="#/index" class="logo"><span>🍊</span>Fresh<b>Bite</b></a>
+    <nav id="nav" class="nav-links">${links.map(l => `<a href="${l[0]}" class="${cur === l[0] ? 'active' : ''}">${l[1]}</a>`).join('')}</nav>
+    <div class="nav-actions">
+      <a href="#/account?tab=wishlist" class="icon-btn" aria-label="Wishlist">♡<em class="badge wish-count"></em></a>
+      <a href="#/cart" class="icon-btn" aria-label="Cart">🛒<em class="badge cart-count"></em></a>
+      ${u ? `<a href="#/account" class="btn btn-sm btn-outline nav-user">👤 ${esc(u.name.split(' ')[0])}</a>` : `<a href="#/login" class="btn btn-sm">Login</a>`}
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+    </div></div></header>`;
+  const f = $('#site-footer');
+  if (f) f.innerHTML = `<footer class="site-footer"><div class="container foot-grid">
+    <div><a href="#/index" class="logo light"><span>🍊</span>Fresh<b>Bite</b></a>
+      <p>Hot, fresh and delivered fast. Your favourite local restaurants, one cozy app away.</p></div>
+    <div><h4>Explore</h4><a href="#/restaurants">Restaurants</a><a href="#/menu">Full Menu</a><a href="#/index?go=offers">Offers</a></div>
+    <div><h4>Company</h4><a href="#/about">About Us</a><a href="#/contact">Contact</a><a href="#/account">My Account</a></div>
+    <div><h4>Get in touch</h4><p>📞 +91 98765 43210</p><p>✉️ hello@freshbite.demo</p><p>🕙 Daily 10:00 – 23:00</p></div>
+  </div><div class="copy">© ${new Date().getFullYear()} FreshBite · A demo project – no real orders or payments.</div></footer>
+  <button id="toTop" class="to-top" aria-label="Back to top">↑</button>`;
+  const b = $('#burger'); if (b) b.onclick = () => $('#nav').classList.toggle('open');
+  const t = $('#toTop'); if (t) { t.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' }); if (!window._sb) { window._sb = 1; addEventListener('scroll', () => { const b = $('#toTop'); if (b) b.classList.toggle('show', scrollY > 500); }); } }
+  updateBadges();
+}
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-add]');
+  if (a) { e.preventDefault(); addToCart(+a.dataset.add, +(a.dataset.qty || 1)); return; }
+  const w = e.target.closest('[data-wish]');
+  if (w) { e.preventDefault(); const on = toggleWish(+w.dataset.wish); $$(`[data-wish="${w.dataset.wish}"]`).forEach(b => { b.classList.toggle('on', on); if (!b.classList.contains('keep-text')) b.innerHTML = on ? '♥' : '♡'; }); }
+});
+
+
+function page_index() {
+
+$('#cats').innerHTML = Object.keys(CUISINE_EMOJI).map(c =>
+  `<a class="cat" href="#/restaurants?cuisine=${encodeURIComponent(c)}"><span>${CUISINE_EMOJI[c]}</span>${c}</a>`).join('');
+
+$('#offerGrid').innerHTML = COUPONS.map((c, i) => `<div class="offer ${i % 2 ? 'dark' : ''}">
+  <h3>${c.type === 'percent' ? c.value + '% OFF' : c.type === 'flat' ? '₹' + c.value + ' OFF' : 'FREE DELIVERY'}</h3>
+  <p>${c.text}</p><span class="code">${c.code}</span><button class="btn btn-sm" data-coupon="${c.code}">Apply</button></div>`).join('');
+document.addEventListener('click', e => { const b = e.target.closest('[data-coupon]'); if (b) applyCoupon(b.dataset.coupon); });
+
+const render = () => {
+  $('#featuredGrid').innerHTML = MENU.filter(m => m.popular).slice(0, 8).map(foodCard).join('');
+};
+render();
+$('#topRest').innerHTML = [...RESTAURANTS].sort((a, b) => b.rating - a.rating).slice(0, 4).map(restaurantCard).join('');
+
+$('#heroSearch').onsubmit = e => { e.preventDefault(); const q = $('#heroQ').value.trim(); location.hash = '#/menu' + (q ? '?q=' + encodeURIComponent(q) : ''); };
+$('#news').onsubmit = e => { e.preventDefault(); toast('Subscribed! Check your inbox 📬', 'ok'); e.target.reset(); };
+
+// scroll-reveal animation
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .1 });
+$$('.section').forEach(s => { s.classList.add('reveal'); io.observe(s); });
+
+}
+function page_restaurants() {
+
+const cuisineSel = $('#cuisine');
+Object.keys(CUISINE_EMOJI).forEach(c => cuisineSel.insertAdjacentHTML('beforeend', `<option>${c}</option>`));
+if (params.get('cuisine')) cuisineSel.value = params.get('cuisine');
+
+function draw() {
+  const q = $('#q').value.trim().toLowerCase(), cu = cuisineSel.value, rt = +$('#rating').value, pr = +$('#price').value, so = $('#sort').value;
+  let list = RESTAURANTS.filter(r =>
+    (!q || (r.name + ' ' + r.cuisine + ' ' + r.tagline).toLowerCase().includes(q)) &&
+    (!cu || r.cuisine === cu) && r.rating >= rt && (!pr || r.price === pr));
+  const sorters = { rating: (a, b) => b.rating - a.rating, time: (a, b) => a.time - b.time, priceLow: (a, b) => a.price - b.price, priceHigh: (a, b) => b.price - a.price };
+  list.sort(sorters[so]);
+  $('#count').textContent = list.length + ' restaurant' + (list.length === 1 ? '' : 's') + ' found';
+  $('#grid').innerHTML = list.length ? list.map(restaurantCard).join('') : '<div class="empty"><div class="big">🔎</div><h3>No restaurants match</h3><p>Try changing or resetting the filters.</p></div>';
+}
+['q', 'cuisine', 'rating', 'price', 'sort'].forEach(id => $('#' + id).addEventListener('input', draw));
+$('#reset').onclick = () => { $('#q').value = ''; cuisineSel.value = ''; $('#rating').value = 0; $('#price').value = 0; $('#sort').value = 'rating'; draw(); };
+draw();
+
+}
+function page_menu() {
+
+let diet = '';
+const restSel = $('#rest');
+RESTAURANTS.forEach(r => restSel.insertAdjacentHTML('beforeend', `<option value="${r.id}">${r.name}</option>`));
+if (params.get('r')) restSel.value = params.get('r');
+if (params.get('q')) $('#q').value = params.get('q');
+
+function drawHead() {
+  const r = getRest(restSel.value);
+  $('#head').innerHTML = r
+    ? `<div class="crumbs"><a href="#/index">Home</a> / <a href="#/restaurants">Restaurants</a> / ${esc(r.name)}</div>
+       <div class="rest-hero"><div class="big-emoji" style="background:${r.color}">${r.emoji}</div>
+       <div><h1>${esc(r.name)}</h1><p>${esc(r.tagline)}</p>
+       <div class="meta" style="margin-top:8px"><span class="rating-badge">★ ${r.rating}</span><span>${r.cuisine}</span><span>⏱ ${r.time} min</span><span class="tag">${esc(r.offer)}</span></div></div></div>`
+    : `<div class="crumbs"><a href="#/index">Home</a> / Menu</div><h1>Full menu 🍴</h1><p>Every dish from every restaurant. Filter by diet to find exactly what you want.</p>`;
+}
+
+function draw() {
+  const q = $('#q').value.trim().toLowerCase(), rid = restSel.value, max = +$('#max').value, so = $('#sort').value;
+  $('#maxv').textContent = max >= 600 ? 'Any' : '₹' + max;
+  let list = MENU.filter(m =>
+    (!rid || m.rid === +rid) && m.price <= (max >= 600 ? 1e9 : max) &&
+    (!diet || (diet === 'gf' ? m.gf : m.diet === diet)) &&
+    (!q || (m.name + ' ' + m.desc + ' ' + m.ingredients.join(' ') + ' ' + getRest(m.rid).name).toLowerCase().includes(q)));
+  const s = { pop: (a, b) => (b.popular - a.popular) || (b.rating - a.rating), rating: (a, b) => b.rating - a.rating, low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price };
+  list.sort(s[so]);
+  $('#count').textContent = list.length + ' dish' + (list.length === 1 ? '' : 'es');
+  $('#grid').innerHTML = list.length ? list.map(foodCard).join('') : '<div class="empty"><div class="big">🍽️</div><h3>Nothing found</h3><p>Try a different filter or search term.</p></div>';
+  drawHead();
+}
+$('#dietChips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; diet = b.dataset.d; $$('.chip').forEach(c => c.classList.toggle('active', c === b)); draw(); });
+['q', 'rest', 'sort', 'max'].forEach(id => $('#' + id).addEventListener('input', draw));
+draw();
+
+}
+function page_product() {
+
+const it = getItem(params.get('id'));
+let qty = 1;
+const SEED = [
+  ['Aarav', 5, 'Absolutely loved it – fresh and piping hot!'], ['Meera', 4, 'Great portion size for the price.'],
+  ['Rohan', 5, 'Flavours were spot on. Will order again.'], ['Priya', 4, 'Delivery was quick and packaging was neat.'],
+  ['Kabir', 5, 'Better than the restaurant itself, honestly.'], ['Ananya', 4, 'Tasty and filling. A little more spice would be perfect.']
+];
+const seedReviews = () => [0, 1, 2].map(k => SEED[(it.id + k * 2) % SEED.length]).map(r => ({ name: r[0], rating: r[1], text: r[2], date: 'Earlier' }));
+const userReviews = () => (FB.get('reviews', {})[it.id] || []);
+
+if (!it) {
+  $('#root').innerHTML = '<div class="empty"><div class="big">😕</div><h2>Dish not found</h2><p><a class="link" href="#/menu">Back to the menu</a></p></div>';
+} else {
+  document.title = it.name + ' – FreshBite';
+  const r = getRest(it.rid);
+  const n = it.nutrition;
+  $('#root').innerHTML = `
+  <div class="crumbs"><a href="#/index">Home</a> / <a href="#/menu">Menu</a> / <a href="#/menu?r=${r.id}">${esc(r.name)}</a> / ${esc(it.name)}</div>
+  <div class="product">
+    <div class="product-img" style="background:${r.color}"><span>${it.emoji}</span></div>
+    <div>
+      <a class="rest-name" href="#/menu?r=${r.id}">${r.emoji} ${esc(r.name)}</a>
+      <h1>${esc(it.name)}</h1>
+      <div class="tags" style="margin-bottom:10px">${dietDot(it.diet)} <span class="tag">${dietLabel[it.diet]}</span>${it.gf ? '<span class="tag gf">Gluten-Free</span>' : ''}${it.popular ? '<span class="tag">🔥 Popular</span>' : ''}</div>
+      <div class="rate" id="avg"></div>
+      <p style="margin:12px 0">${esc(it.desc)}</p>
+      <div class="price-big">${money(it.price)}</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+        <div class="qty"><button id="minus" aria-label="Decrease">−</button><span id="qv">1</span><button id="plus" aria-label="Increase">+</button></div>
+        <button class="btn" id="addBtn">Add to cart · <span id="tot">${money(it.price)}</span></button>
+        <button class="btn btn-outline keep-text" data-wish="${it.id}" id="wishBtn">${isWished(it.id) ? '♥ Saved' : '♡ Wishlist'}</button>
+      </div>
+      <p class="dim" style="margin-top:14px;font-size:.9rem">⏱ ${r.time} min delivery · ${esc(r.offer)}</p>
+    </div>
+  </div>
+  <div class="grid-2" style="margin-top:34px">
+    <div class="panel"><h3>🧂 Ingredients</h3><div class="ing">${it.ingredients.map(i => `<span>${esc(i)}</span>`).join('')}</div></div>
+    <div class="panel"><h3>🥦 Nutrition <small class="dim">(per serving, approx.)</small></h3>
+      <div class="nutri"><div><b>${n.cal}</b><small>kcal</small></div><div><b>${n.protein}g</b><small>Protein</small></div><div><b>${n.carbs}g</b><small>Carbs</small></div><div><b>${n.fat}g</b><small>Fat</small></div></div></div>
+  </div>
+  <div class="grid-2" style="margin-top:22px;align-items:start">
+    <div class="panel"><h3>💬 Customer reviews</h3><div id="reviews"></div></div>
+    <div class="panel"><h3>Write a review</h3>
+      <form id="rf">
+        <div class="field"><label>Your rating</label>
+          <div class="star-input">${[5, 4, 3, 2, 1].map(s => `<input type="radio" name="star" id="s${s}" value="${s}" ${s === 5 ? 'checked' : ''}><label for="s${s}">★</label>`).join('')}</div></div>
+        <div class="field"><label for="rt">Your review</label><textarea id="rt" placeholder="How was it?" required></textarea></div>
+        <button class="btn" type="submit">Submit review</button>
+      </form>
+    </div>
+  </div>
+  <div style="margin-top:46px"><div class="section-head"><h2>More from ${esc(r.name)}</h2></div>
+    <div class="grid-4">${MENU.filter(m => m.rid === r.id && m.id !== it.id).slice(0, 4).map(foodCard).join('')}</div></div>`;
+
+  const upd = () => { $('#qv').textContent = qty; $('#tot').textContent = money(it.price * qty); };
+  $('#minus').onclick = () => { qty = Math.max(1, qty - 1); upd(); };
+  $('#plus').onclick = () => { qty = Math.min(20, qty + 1); upd(); };
+  $('#addBtn').onclick = () => addToCart(it.id, qty);
+  document.addEventListener('wishchange', () => { $('#wishBtn').innerHTML = isWished(it.id) ? '♥ Saved' : '♡ Wishlist'; });
+
+  function drawReviews() {
+    const all = [...userReviews(), ...seedReviews()];
+    const avg = (it.rating * it.reviews + userReviews().reduce((s, x) => s + x.rating, 0)) / (it.reviews + userReviews().length);
+    $('#avg').innerHTML = `${stars(avg)} ${avg.toFixed(1)} <span class="dim">(${it.reviews + userReviews().length} reviews)</span>`;
+    $('#reviews').innerHTML = all.map(x => `<div class="review"><div class="row-between"><b>${esc(x.name)}</b><span class="st">${stars(x.rating)}</span></div><p>${esc(x.text)}</p><small class="dim">${x.date}</small></div>`).join('');
+  }
+  drawReviews();
+  $('#rf').onsubmit = e => {
+    e.preventDefault();
+    const u = currentUser();
+    if (!u) { toast('Please log in to post a review', 'err'); setTimeout(() => requireLogin(), 900); return; }
+    const all = FB.get('reviews', {});
+    (all[it.id] = all[it.id] || []).unshift({ name: u.name, rating: +$('input[name=star]:checked').value, text: $('#rt').value.trim(), date: new Date().toLocaleDateString('en-IN') });
+    FB.set('reviews', all); e.target.reset(); drawReviews(); toast('Thanks for your review! ⭐', 'ok');
+  };
+}
+
+}
+function page_cart() {
+
+function draw() {
+  const cart = getCart().filter(c => getItem(c.id));
+  if (!cart.length) {
+    $('#root').innerHTML = `<div class="empty"><div class="big">🥡</div><h2>Your cart is empty</h2><p>Looks like you haven't added anything yet.</p><br><a class="btn" href="#/menu">Browse the menu</a></div>`;
+    return;
+  }
+  const t = cartTotals();
+  $('#root').innerHTML = `<div class="cart-layout">
+    <div>${cart.map(c => { const it = getItem(c.id), r = getRest(it.rid); return `<div class="cart-item">
+      <div class="thumb" style="background:${r.color}">${it.emoji}</div>
+      <div><h3><a href="#/product?id=${it.id}">${esc(it.name)}</a></h3><div class="dim" style="font-size:.88rem">${esc(r.name)} · ${money(it.price)} each</div>
+        <div style="margin-top:8px"><div class="qty"><button data-m="${it.id}" aria-label="Decrease">−</button><span>${c.qty}</span><button data-p="${it.id}" aria-label="Increase">+</button></div></div></div>
+      <div class="line-total">${money(it.price * c.qty)}<br><button class="x-btn" data-x="${it.id}">🗑 Remove</button></div></div>`; }).join('')}
+      <div class="row-between"><a class="link" href="#/menu">← Add more items</a><button class="link" id="clear">Clear cart</button></div>
+    </div>
+    <aside class="panel summary">
+      <h3>Order summary</h3>
+      <div class="coupon-box"><input class="input" id="cp" placeholder="Coupon code" value="${esc(FB.get('coupon', ''))}"><button class="btn btn-sm" id="applyCp">Apply</button></div>
+      <div class="coupon-hint">${COUPONS.map(c => `<span class="mini-chip" data-c="${c.code}" title="${esc(c.text)}">${c.code}</span>`).join('')}</div>
+      ${t.coupon && !t.couponOk ? `<p class="err">Add ${money(t.coupon.min - t.sub)} more to use ${t.coupon.code}.</p>` : ''}
+      <div class="sum-row"><span>Subtotal (${t.count} items)</span><span>${money(t.sub)}</span></div>
+      ${t.discount ? `<div class="sum-row disc"><span>Coupon ${t.coupon.code}</span><span>− ${money(t.discount)}</span></div>` : ''}
+      <div class="sum-row"><span>Delivery fee</span><span>${t.delivery ? money(t.delivery) : '<b style="color:var(--green)">FREE</b>'}</span></div>
+      <div class="sum-row"><span>GST (5%)</span><span>${money(t.tax)}</span></div>
+      <div class="sum-row total"><span>Total</span><span>${money(t.total)}</span></div>
+      ${t.sub < 499 ? `<p class="dim" style="font-size:.85rem;margin:8px 0">Add ${money(499 - t.sub)} more for free delivery 🛵</p>` : ''}
+      <a class="btn btn-block" href="#/checkout" style="margin-top:12px">Proceed to checkout →</a>
+    </aside></div>`;
+}
+document.addEventListener('click', e => {
+  const g = a => e.target.closest(a);
+  let b;
+  if ((b = g('[data-m]'))) setQty(+b.dataset.m, getCart().find(c => c.id === +b.dataset.m).qty - 1);
+  else if ((b = g('[data-p]'))) setQty(+b.dataset.p, getCart().find(c => c.id === +b.dataset.p).qty + 1);
+  else if ((b = g('[data-x]'))) setQty(+b.dataset.x, 0);
+  else if ((b = g('[data-c]'))) { $('#cp').value = b.dataset.c; applyCoupon(b.dataset.c); }
+  else if (g('#applyCp')) applyCoupon($('#cp').value);
+  else if (g('#clear')) { saveCart([]); FB.del('coupon'); }
+});
+document.addEventListener('cartchange', draw);
+draw();
+
+}
+function page_checkout() {
+
+if (requireLogin()) {
+  if (!getCart().length) location.hash = '#/cart';
+
+  const user = currentUser();
+  let addrs = FB.get('addresses', []), selAddr = addrs[0] ? addrs[0].id : null;
+
+  function drawAddr() {
+    $('#addrList').innerHTML = addrs.map(a => `<label class="opt"><input type="radio" name="addr" value="${a.id}" ${a.id === selAddr ? 'checked' : ''}>
+      <div><b>${esc(a.label)}</b> · ${esc(a.phone)}<small>${esc(a.line)}, ${esc(a.city)} – ${esc(a.pin)}</small></div></label>`).join('') || '<p class="dim">No saved addresses yet.</p>';
+    if (!addrs.length) $('#addrForm').classList.remove('hidden');
+  }
+  $('#addrList').addEventListener('change', e => { if (e.target.name === 'addr') selAddr = +e.target.value; });
+  $('#toggleAddr').onclick = () => $('#addrForm').classList.toggle('hidden');
+  $('#addrForm').onsubmit = e => {
+    e.preventDefault();
+    const a = { id: Date.now(), label: $('#a_label').value, phone: $('#a_phone').value.trim(), line: $('#a_line').value.trim(), city: $('#a_city').value.trim(), pin: $('#a_pin').value.trim() };
+    if (!/^\d{10}$/.test(a.phone)) return $('#a_err').textContent = 'Enter a valid 10-digit phone number.';
+    if (a.line.length < 5 || !a.city) return $('#a_err').textContent = 'Please complete the address.';
+    if (!/^\d{6}$/.test(a.pin)) return $('#a_err').textContent = 'PIN code must be 6 digits.';
+    $('#a_err').textContent = ''; addrs.push(a); FB.set('addresses', addrs); selAddr = a.id; e.target.reset(); e.target.classList.add('hidden'); drawAddr(); toast('Address saved', 'ok');
+  };
+  drawAddr();
+
+  // delivery slots
+  const slots = [{ v: 'asap', t: '⚡ As soon as possible', s: 'Estimated 30–40 minutes' }];
+  let d = new Date(Date.now() + 60 * 60000); d.setMinutes(d.getMinutes() < 30 ? 30 : 60, 0, 0);
+  for (let i = 0; i < 4; i++) {
+    const a = new Date(d.getTime() + i * 30 * 60000), b = new Date(a.getTime() + 30 * 60000), f = x => x.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true });
+    slots.push({ v: f(a) + ' – ' + f(b), t: '🕒 Today, ' + f(a) + ' – ' + f(b), s: 'Scheduled delivery' });
+  }
+  $('#slots').innerHTML = slots.map((s, i) => `<label class="opt"><input type="radio" name="slot" value="${esc(s.v)}" ${i === 0 ? 'checked' : ''}><div><b>${s.t}</b><small>${s.s}</small></div></label>`).join('');
+
+  // payment panels
+  $$('input[name=pay]').forEach(r => r.addEventListener('change', () => $$('.pay-panel').forEach(p => p.classList.toggle('hidden', p.dataset.for !== $('input[name=pay]:checked').value))));
+  $('#c_num').addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g, '').slice(0, 16).replace(/(.{4})/g, '$1 ').trim());
+  $('#c_exp').addEventListener('input', e => { let v = e.target.value.replace(/\D/g, '').slice(0, 4); if (v.length > 2) v = v.slice(0, 2) + '/' + v.slice(2); e.target.value = v; });
+
+  // summary
+  function drawSum() {
+    const t = cartTotals();
+    $('#items').innerHTML = getCart().map(c => { const it = getItem(c.id); return `<div class="mini-item"><span>${it.emoji} ${esc(it.name)} × ${c.qty}</span><span>${money(it.price * c.qty)}</span></div>`; }).join('');
+    $('#sums').innerHTML = `<div class="sum-row"><span>Subtotal</span><span>${money(t.sub)}</span></div>
+      ${t.discount ? `<div class="sum-row disc"><span>Coupon ${t.coupon.code}</span><span>− ${money(t.discount)}</span></div>` : ''}
+      <div class="sum-row"><span>Delivery</span><span>${t.delivery ? money(t.delivery) : 'FREE'}</span></div>
+      <div class="sum-row"><span>GST (5%)</span><span>${money(t.tax)}</span></div>
+      <div class="sum-row total"><span>Total</span><span>${money(t.total)}</span></div>`;
+  }
+  drawSum();
+
+  // place order + payment simulation
+  const modal = html => { let m = $('#modal'); if (!m) { m = document.createElement('div'); m.id = 'modal'; m.className = 'modal-bg'; document.body.appendChild(m); } m.innerHTML = `<div class="modal">${html}</div>`; return m; };
+
+  $('#place').onclick = () => {
+    $('#p_err').textContent = '';
+    const addr = addrs.find(a => a.id === selAddr);
+    if (!addr) { toast('Please add or select a delivery address', 'err'); return; }
+    const pay = $('input[name=pay]:checked').value, t = cartTotals();
+    if (pay === 'card') {
+      const n = $('#c_num').value.replace(/\s/g, ''), ex = $('#c_exp').value, cv = $('#c_cvv').value;
+      if (n.length !== 16) return $('#p_err').textContent = 'Enter a valid 16-digit card number.';
+      const m = ex.match(/^(\d{2})\/(\d{2})$/);
+      if (!m || +m[1] < 1 || +m[1] > 12) return $('#p_err').textContent = 'Enter expiry as MM/YY.';
+      if (!/^\d{3}$/.test(cv)) return $('#p_err').textContent = 'CVV must be 3 digits.';
+    }
+    if (pay === 'upi' && !/^[\w.\-]{2,}@[\w]{2,}$/.test($('#u_id').value.trim())) return $('#p_err').textContent = 'Enter a valid UPI ID (e.g. name@bank).';
+    if (pay === 'wallet' && t.total > 500) return $('#p_err').textContent = 'Wallet balance is ₹500 – choose another payment method.';
+
+    const fail = pay === 'card' && $('#c_num').value.replace(/\s/g, '').endsWith('0000');
+    modal(`<div class="spinner"></div><h3>${pay === 'cod' ? 'Confirming your order…' : 'Processing payment…'}</h3><p class="dim">Please don't close this window.</p>`);
+    setTimeout(() => {
+      if (fail) {
+        modal(`<div class="big">❌</div><h3>Payment declined</h3><p class="dim" style="margin:8px 0 18px">Your bank declined this card. Please try another method.</p><button class="btn" id="closeM">Try again</button>`);
+        $('#closeM').onclick = () => $('#modal').remove(); return;
+      }
+      const order = {
+        id: 'FB' + Date.now().toString().slice(-8), created: Date.now(), userEmail: user.email,
+        items: getCart().map(c => { const it = getItem(c.id); return { id: it.id, name: it.name, emoji: it.emoji, price: it.price, qty: c.qty }; }),
+        totals: { sub: t.sub, discount: t.discount, delivery: t.delivery, tax: t.tax, total: t.total, coupon: t.couponOk ? t.coupon.code : null },
+        address: addr, slot: $('input[name=slot]:checked').value, payment: pay
+      };
+      const orders = FB.get('orders', []); orders.unshift(order); FB.set('orders', orders);
+      FB.set('cart', []); FB.del('coupon'); updateBadges();
+      modal(`<div class="big">🎉</div><h3>Order placed!</h3><p class="dim" style="margin:8px 0">Order <b>#${order.id}</b> is confirmed. ${pay === 'cod' ? 'Pay ' + money(t.total) + ' on delivery.' : 'Payment of ' + money(t.total) + ' received.'}</p><a class="btn btn-block" href="#/account?track=${order.id}&tab=orders">Track my order 🛵</a>`);
+    }, 2200);
+  };
+}
+
+}
+function page_account() {
+
+if (requireLogin()) {
+  let user = currentUser(), tab = (params.get('tab') || 'profile'), openTrack = params.get('track'), timer;
+  const STEPS = [['✅', 'Order placed'], ['👨‍🍳', 'Preparing'], ['🛵', 'On the way'], ['🏠', 'Delivered']];
+  const STEP_MS = 15000; // demo speed: a new stage every 15 seconds
+  const stageOf = o => Math.min(3, Math.floor((Date.now() - o.created) / STEP_MS));
+  const myOrders = () => FB.get('orders', []).filter(o => o.userEmail === user.email);
+
+  function side() {
+    $('#av').textContent = user.name[0].toUpperCase(); $('#wn').textContent = user.name; $('#we').textContent = user.email;
+    $$('.tab[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  }
+
+  function trackerHTML(o) {
+    const s = stageOf(o);
+    return `<div class="tracker"><div class="bar" style="width:${(s / 3) * 84}%"></div>${STEPS.map((st, i) => `<div class="t-step ${i < s ? 'done' : i === s ? (s === 3 ? 'done' : 'now') : ''}"><i>${st[0]}</i>${st[1]}</div>`).join('')}</div>
+      <p class="center dim" style="font-size:.85rem">${s === 3 ? 'Delivered – enjoy your meal! 🍽️' : 'Estimated arrival: ' + o.slot + ' · (demo: stages advance every 15 sec)'}</p>`;
+  }
+
+  function orderHTML(o) {
+    const s = stageOf(o);
+    return `<div class="order-card" id="o${o.id}">
+      <div class="row-between"><div><b>Order #${o.id}</b><div class="dim" style="font-size:.85rem">${new Date(o.created).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</div></div>
+        <span class="status ${s < 3 ? 'progress' : ''}">${s < 3 ? STEPS[s][1] : 'Delivered'}</span></div>
+      <div style="margin:12px 0">${o.items.map(i => `<div class="mini-item"><span>${i.emoji} ${esc(i.name)} × ${i.qty}</span><span>${money(i.price * i.qty)}</span></div>`).join('')}</div>
+      <div class="row-between"><span class="dim" style="font-size:.88rem">${o.payment.toUpperCase()} · ${esc(o.address.label)}${o.totals.coupon ? ' · ' + o.totals.coupon : ''}</span><b>${money(o.totals.total)}</b></div>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-sm" data-track="${o.id}">📍 Track order</button><button class="btn btn-sm btn-outline" data-reorder="${o.id}">↻ Reorder</button></div>
+      <div class="trk ${openTrack === o.id ? '' : 'hidden'}" data-trk="${o.id}">${trackerHTML(o)}</div></div>`;
+  }
+
+  const views = {
+    profile() {
+      return `<div class="panel"><h3>Profile details</h3><form id="pf" novalidate>
+        <div class="form-grid"><div class="field"><label for="p_name">Full name</label><input class="input" id="p_name" value="${esc(user.name)}"></div>
+        <div class="field"><label for="p_phone">Phone</label><input class="input" id="p_phone" value="${esc(user.phone || '')}" maxlength="10"></div></div>
+        <div class="field"><label for="p_email">Email</label><input class="input" id="p_email" value="${esc(user.email)}" disabled></div>
+        <div class="err" id="p_err"></div><button class="btn" type="submit">Save changes</button></form></div>
+        <div class="grid-3" style="margin-top:20px">
+          <div class="panel center"><div style="font-size:2rem">📦</div><b style="font:600 1.8rem var(--head)">${myOrders().length}</b><div class="dim">Orders</div></div>
+          <div class="panel center"><div style="font-size:2rem">♥</div><b style="font:600 1.8rem var(--head)">${getWish().length}</b><div class="dim">Wishlist</div></div>
+          <div class="panel center"><div style="font-size:2rem">📍</div><b style="font:600 1.8rem var(--head)">${FB.get('addresses', []).length}</b><div class="dim">Addresses</div></div>
+        </div>`;
+    },
+    orders() {
+      const o = myOrders();
+      return `<h2 style="margin-bottom:16px">Order history</h2>` + (o.length ? o.map(orderHTML).join('') : `<div class="empty"><div class="big">📦</div><h3>No orders yet</h3><p>Your orders will appear here.</p><br><a class="btn" href="#/menu">Order now</a></div>`);
+    },
+    addresses() {
+      const a = FB.get('addresses', []);
+      return `<h2 style="margin-bottom:16px">Saved addresses</h2>` +
+        (a.length ? a.map(x => `<div class="addr-card"><div><b>${esc(x.label)}</b> · ${esc(x.phone)}<div class="dim">${esc(x.line)}, ${esc(x.city)} – ${esc(x.pin)}</div></div><button class="x-btn" data-deladdr="${x.id}">🗑 Delete</button></div>`).join('') : '<p class="dim" style="margin-bottom:14px">No addresses saved.</p>') +
+        `<div class="panel" style="margin-top:16px"><h3>Add new address</h3><form id="af" novalidate>
+          <div class="form-grid"><div class="field"><label for="a_label">Label</label><select class="select" id="a_label"><option>Home</option><option>Work</option><option>Other</option></select></div>
+          <div class="field"><label for="a_phone">Phone</label><input class="input" id="a_phone" maxlength="10"></div></div>
+          <div class="field"><label for="a_line">Address</label><input class="input" id="a_line"></div>
+          <div class="form-grid"><div class="field"><label for="a_city">City</label><input class="input" id="a_city"></div><div class="field"><label for="a_pin">PIN code</label><input class="input" id="a_pin" maxlength="6"></div></div>
+          <div class="err" id="a_err"></div><button class="btn btn-sm" type="submit">Save address</button></form></div>`;
+    },
+    wishlist() {
+      const w = getWish().map(getItem).filter(Boolean);
+      return `<h2 style="margin-bottom:16px">My wishlist</h2>` + (w.length ? `<div class="grid-3">${w.map(foodCard).join('')}</div>` : `<div class="empty"><div class="big">♡</div><h3>Nothing saved yet</h3><p>Tap the heart on any dish to save it.</p><br><a class="btn" href="#/menu">Browse dishes</a></div>`);
+    }
+  };
+
+  function show() {
+    if (!views[tab]) tab = 'profile';
+    side(); $('#main').innerHTML = views[tab]();
+    clearInterval(timer);
+    if (tab === 'orders') {
+      if (openTrack) { const el = $('#o' + openTrack); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100); }
+      timer = setInterval(() => { // live tracker updates
+        $$('.trk:not(.hidden)').forEach(t => { const o = myOrders().find(x => x.id === t.dataset.trk); if (o) { t.innerHTML = trackerHTML(o); const st = $('#o' + o.id + ' .status'); const s = stageOf(o); st.textContent = s < 3 ? STEPS[s][1] : 'Delivered'; st.classList.toggle('progress', s < 3); } });
+      }, 1000);
+    }
+  }
+
+  document.addEventListener('click', e => {
+    let b;
+    if ((b = e.target.closest('[data-tab]'))) { tab = b.dataset.tab; openTrack = null; history.replaceState(null, '', '#/account?tab=' + tab); show(); }
+    else if (e.target.closest('#logout')) logout();
+    else if ((b = e.target.closest('[data-track]'))) { const t = $(`[data-trk="${b.dataset.track}"]`); t.classList.toggle('hidden'); }
+    else if ((b = e.target.closest('[data-reorder]'))) {
+      const o = myOrders().find(x => x.id === b.dataset.reorder); const cart = getCart();
+      o.items.forEach(i => { const r = cart.find(c => c.id === i.id); if (r) r.qty += i.qty; else cart.push({ id: i.id, qty: i.qty }); });
+      saveCart(cart); toast('Items added to your cart 🛒', 'ok'); setTimeout(() => location.hash = '#/cart', 700);
+    }
+    else if ((b = e.target.closest('[data-deladdr]'))) { FB.set('addresses', FB.get('addresses', []).filter(a => a.id !== +b.dataset.deladdr)); show(); toast('Address deleted'); }
+  });
+  document.addEventListener('submit', e => {
+    e.preventDefault();
+    if (e.target.id === 'pf') {
+      const name = $('#p_name').value.trim(), phone = $('#p_phone').value.trim();
+      if (name.length < 2) return $('#p_err').textContent = 'Please enter your name.';
+      if (phone && !/^\d{10}$/.test(phone)) return $('#p_err').textContent = 'Phone must be 10 digits.';
+      user = { ...user, name, phone }; FB.set('user', user);
+      FB.set('users', FB.get('users', []).map(u => u.email === user.email ? { ...u, name, phone } : u));
+      toast('Profile updated ✅', 'ok'); renderChrome(); show();
+    }
+    if (e.target.id === 'af') {
+      const a = { id: Date.now(), label: $('#a_label').value, phone: $('#a_phone').value.trim(), line: $('#a_line').value.trim(), city: $('#a_city').value.trim(), pin: $('#a_pin').value.trim() };
+      if (!/^\d{10}$/.test(a.phone)) return $('#a_err').textContent = 'Enter a valid 10-digit phone number.';
+      if (a.line.length < 5 || !a.city) return $('#a_err').textContent = 'Please complete the address.';
+      if (!/^\d{6}$/.test(a.pin)) return $('#a_err').textContent = 'PIN code must be 6 digits.';
+      FB.set('addresses', [...FB.get('addresses', []), a]); toast('Address saved', 'ok'); show();
+    }
+  });
+  document.addEventListener('wishchange', () => { if (tab === 'wishlist') setTimeout(show, 50); });
+  show();
+}
+
+}
+function page_login() {
+
+const next = params.get('next') || '/account';
+const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+const users = () => FB.get('users', []);
+function signIn(u) { FB.set('user', { name: u.name, email: u.email, phone: u.phone }); toast('Welcome, ' + u.name.split(' ')[0] + '! 🎉', 'ok'); setTimeout(() => location.hash = '#' + next, 700); }
+
+if (currentUser()) location.hash = '#/account';
+
+$$('.tabs button').forEach(b => b.onclick = () => {
+  $$('.tabs button').forEach(x => x.classList.toggle('active', x === b));
+  $('#login').classList.toggle('hidden', b.dataset.t !== 'login');
+  $('#register').classList.toggle('hidden', b.dataset.t !== 'register');
+});
+
+$('#login').onsubmit = e => {
+  e.preventDefault();
+  const em = $('#l_email').value.trim().toLowerCase(), pw = $('#l_pass').value;
+  if (!emailOk(em)) return $('#l_err').textContent = 'Enter a valid email address.';
+  if (!pw) return $('#l_err').textContent = 'Enter your password.';
+  const u = users().find(x => x.email === em && x.pass === pw);
+  if (!u) return $('#l_err').textContent = 'Incorrect email or password.';
+  signIn(u);
+};
+
+$('#register').onsubmit = e => {
+  e.preventDefault();
+  const u = { name: $('#r_name').value.trim(), email: $('#r_email').value.trim().toLowerCase(), phone: $('#r_phone').value.trim(), pass: $('#r_pass').value };
+  const err = m => $('#r_err').textContent = m;
+  if (u.name.length < 2) return err('Please enter your name.');
+  if (!emailOk(u.email)) return err('Enter a valid email address.');
+  if (!/^\d{10}$/.test(u.phone)) return err('Phone must be 10 digits.');
+  if (u.pass.length < 6) return err('Password must be at least 6 characters.');
+  if (u.pass !== $('#r_pass2').value) return err('Passwords do not match.');
+  if (users().some(x => x.email === u.email)) return err('An account with this email already exists.');
+  FB.set('users', [...users(), u]); signIn(u);
+};
+
+$('#demo').onclick = () => {
+  const demo = { name: 'Demo User', email: 'demo@freshbite.com', phone: '9876543210', pass: 'demo1234' };
+  if (!users().some(x => x.email === demo.email)) FB.set('users', [...users(), demo]);
+  signIn(demo);
+};
+
+}
+function page_about() {
+
+}
+function page_contact() {
+
+const H = [['Monday', '10:00 – 23:00'], ['Tuesday', '10:00 – 23:00'], ['Wednesday', '10:00 – 23:00'], ['Thursday', '10:00 – 23:00'], ['Friday', '10:00 – 00:00'], ['Saturday', '09:00 – 00:00'], ['Sunday', '09:00 – 23:00']];
+const today = (new Date().getDay() + 6) % 7;
+$('#hours').innerHTML = H.map((h, i) => `<tr class="${i === today ? 'today' : ''}"><td>${h[0]}${i === today ? ' (today)' : ''}</td><td>${h[1]}</td></tr>`).join('');
+
+const u = currentUser();
+if (u) { $('#c_name').value = u.name; $('#c_email').value = u.email; }
+$('#cf').onsubmit = e => {
+  e.preventDefault();
+  const m = { name: $('#c_name').value.trim(), email: $('#c_email').value.trim(), subject: $('#c_sub').value, msg: $('#c_msg').value.trim(), date: Date.now() };
+  const err = t => $('#c_err').textContent = t;
+  if (m.name.length < 2) return err('Please enter your name.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.email)) return err('Enter a valid email address.');
+  if (m.msg.length < 10) return err('Message should be at least 10 characters.');
+  err(''); FB.set('messages', [...FB.get('messages', []), m]);
+  e.target.reset(); toast('Message sent! We\'ll reply within 24 hours 💌', 'ok');
+};
+
+}
+
+const PAGES = {index: page_index, restaurants: page_restaurants, menu: page_menu, product: page_product, cart: page_cart, checkout: page_checkout, account: page_account, login: page_login, about: page_about, contact: page_contact};
+const TITLES = {"index": "FreshBite – Hot, fresh food delivered", "restaurants": "Restaurants – FreshBite", "menu": "Menu – FreshBite", "product": "Dish – FreshBite", "cart": "Your Cart – FreshBite", "checkout": "Checkout – FreshBite", "account": "My Account – FreshBite", "login": "Login / Register – FreshBite", "about": "About Us – FreshBite", "contact": "Contact Us – FreshBite"};
+let _L = [], _T = [];
+function route() {
+  const h = location.hash.replace(/^#\/?/, ''), i = h.indexOf('?');
+  const n = i < 0 ? h : h.slice(0, i), q = i < 0 ? '' : h.slice(i + 1);
+  const name = PAGES[n] ? n : 'index';
+  window._route = name;
+  params = new URLSearchParams(q);
+  _L.forEach(a => document.removeEventListener(a[0], a[1], a[2])); _L = [];
+  _T.forEach(id => clearInterval(id)); _T = [];
+  const m = $('#modal'); if (m) m.remove();
+  const view = $('#view'); view.innerHTML = '';
+  view.appendChild($('#tpl-' + name).content.cloneNode(true));
+  document.title = TITLES[name];
+  renderChrome();
+  const oSI = window.setInterval;
+  document.addEventListener = function (t, f, o) { _L.push([t, f, o]); EventTarget.prototype.addEventListener.call(document, t, f, o); };
+  window.setInterval = function (f, ms) { const id = oSI.call(window, f, ms); _T.push(id); return id; };
+  try { PAGES[name](); } catch (e) { console.error(e); }
+  delete document.addEventListener; window.setInterval = oSI;
+  const go = params.get('go'), el = go && document.getElementById(go);
+  if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 50); else window.scrollTo({ top: 0, behavior: 'instant' });
+}
+addEventListener('hashchange', route);
+route();
+
+</script>
+</body>
+</html>
